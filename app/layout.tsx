@@ -33,10 +33,10 @@ const themeScript = `
     if (t && ['deep-forests','underwater','pink-horizon','cat-sunset','miracle-night','route-dream','no-angels','tomorrow'].indexOf(t) !== -1) {
       document.documentElement.setAttribute('data-theme', t);
     } else {
-      document.documentElement.setAttribute('data-theme', 'miracle-night');
+      document.documentElement.setAttribute('data-theme', 'no-angels');
     }
   } catch(e) {
-    document.documentElement.setAttribute('data-theme', 'miracle-night');
+    document.documentElement.setAttribute('data-theme', 'no-angels');
   }
 })();
 `

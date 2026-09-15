@@ -97,7 +97,7 @@ export const themes: ThemeData[] = [
   },
 ]
 
-const DEFAULT_THEME: Theme = 'miracle-night'
+const DEFAULT_THEME: Theme = 'no-angels'
 const VALID_THEMES = themes.map((t) => t.code)
 
 type ThemeContextType = {
