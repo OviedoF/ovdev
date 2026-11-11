@@ -21,6 +21,7 @@ export function Footer() {
     { label: t('nav.home'), href: "/" },
     { label: t('nav.about'), href: "/about" },
     { label: t('nav.work'), href: "/work" },
+    { label: t('nav.plans'), href: "/mantenimiento" },
     { label: t('nav.contact'), href: "/contact" },
   ]
 

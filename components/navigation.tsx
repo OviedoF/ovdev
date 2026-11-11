@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Home, User, Briefcase, Mail, Menu, X, type LucideIcon } from 'lucide-react'
+import { Home, User, Briefcase, Wrench, Mail, Menu, X, type LucideIcon } from 'lucide-react'
 import TransitionLink from '@/components/transition-link'
 import LanguageSelector from '@/components/language-selector'
 import ThemeSelector from '@/components/theme-selector'
@@ -47,6 +47,7 @@ export function Navigation() {
     { href: '/', label: t('nav.home'), icon: Home },
     { href: '/about', label: t('nav.about'), icon: User },
     { href: '/work', label: t('nav.work'), icon: Briefcase },
+    { href: '/mantenimiento', label: t('nav.plans'), icon: Wrench },
     { href: '/contact', label: t('nav.contact'), icon: Mail },
   ]
 

@@ -1,6 +1,7 @@
 'use client'
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
+import { maintenance } from '@/lib/translations/maintenance'
 
 export type Locale = 'es' | 'en' | 'ja' | 'zh' | 'de' | 'pt' | 'fr' | 'it'
 
@@ -1885,6 +1886,11 @@ const translations: Record<string, Record<string, string>> = {
     'project.notFound': '未找到项目',
     'project.backToWork': '返回作品',
   },
+}
+
+// Textos de /mantenimiento (viven en su propio archivo para no engordar este)
+for (const l of Object.keys(maintenance)) {
+  translations[l] = { ...(translations[l] ?? {}), ...maintenance[l] }
 }
 
 type I18nContextType = {

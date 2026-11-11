@@ -21,7 +21,11 @@ export default function HomeOutro() {
             <ul className="mt-10 space-y-2 text-lg md:text-xl font-semibold">
               <li>{t('home.outro.skill1')}</li>
               <li>{t('home.outro.skill2')}</li>
-              <li className="text-t-accent">{t('home.outro.skill3')}</li>
+              <li>
+                <TransitionLink href="/mantenimiento" className="text-t-accent hover:underline underline-offset-4">
+                  {t('home.outro.skill3')}
+                </TransitionLink>
+              </li>
             </ul>
           </RevealBlock>
         </div>

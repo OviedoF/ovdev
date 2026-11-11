@@ -63,7 +63,7 @@ export default function HomeFaqTrio() {
                 <div className="mt-8 pt-6 border-t border-t-border-light/50 flex items-center justify-between gap-4 flex-wrap">
                   <span className="text-xl md:text-2xl font-bold text-t-accent">{t('home.faq.3.price')}</span>
                   <TransitionLink
-                    href="/contact"
+                    href="/mantenimiento"
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-t-btn-bg text-t-btn-text text-sm font-semibold hover:scale-[1.03] transition-transform duration-300"
                   >
                     {t('home.faq.3.cta')}
