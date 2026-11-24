@@ -105,7 +105,7 @@ export default function ContactFab() {
 
   return (
     // Mobile: centrado abajo (arriba está la barra y abajo a la derecha la card del tema). Desktop: arriba a la derecha.
-    <div className="fixed z-[45] pointer-events-none inset-x-0 bottom-5 flex justify-center md:inset-x-auto md:bottom-auto md:top-7 md:right-8 md:block">
+    <div className="fixed z-[45] pointer-events-none inset-x-0 bottom-5 flex justify-center md:inset-x-auto md:bottom-auto md:top-[calc(var(--nav-h)+16px)] md:right-8 md:block">
       <div ref={ref} data-fab className="pointer-events-auto opacity-0 invisible will-change-transform">
         <div>
           <ContactButton />

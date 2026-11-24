@@ -177,7 +177,12 @@ export default function ThemeSelector({ variant = 'dot' }: { variant?: 'dot' | '
           className="flex items-center gap-1.5 text-t-text text-sm font-medium tracking-wide hover:opacity-80 transition-opacity"
           aria-label={tr('theme.change')}
         >
-          <span className="w-4 h-4 rounded-full border border-t-border" style={{ backgroundColor: current.accent }} />
+          <span
+            className="relative block w-7 h-7 rounded-full overflow-hidden transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:scale-110 hover:rotate-12"
+            style={{ boxShadow: `0 0 0 2px var(--t-bg), 0 0 0 3px ${current.accent}` }}
+          >
+            <img key={theme} src={themeThumbUrl(current, 96)} alt="" className="w-full h-full object-cover" />
+          </span>
         </button>
       )}
 

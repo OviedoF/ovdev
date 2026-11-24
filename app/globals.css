@@ -5,6 +5,28 @@
 
 /* ===== THEME VARIABLES ===== */
 :root,
+[data-theme="paper-white"] {
+  --t-bg: #FFFFFF;
+  --t-text: #0A0A0A;
+  --t-text-secondary: #3D3D3D;
+  --t-text-tertiary: #6B6B6B;
+  --t-accent: #111111;
+  --t-border: #1A1A1A;
+  --t-border-light: #D4D4D4;
+  --t-card: #F4F4F4;
+  --t-input: #FAFAFA;
+  --t-input-border: #C8C8C8;
+  --t-btn-bg: #0A0A0A;
+  --t-btn-text: #FFFFFF;
+  --t-overlay: rgba(255, 255, 255, 0.92);
+  --t-transition: #0A0A0A;
+  --t-cursor: #0A0A0A;
+  --t-glow: rgba(0, 0, 0, 0.08);
+  --t-glow-strong: rgba(0, 0, 0, 0.18);
+  --t-grad-from: #0A0A0A;
+  --t-grad-to: #6B6B6B;
+}
+
 [data-theme="miracle-night"] {
   --t-bg: #271A9D;
   --t-text: #FEFEFE;
@@ -261,14 +283,11 @@
     @apply font-sans antialiased;
     background-color: var(--t-bg);
     color: var(--t-text);
-    /* Espacio para el rail de navegación (desktop) */
-    padding-left: var(--nav-w);
   }
 }
 
-/* Ancho del rail de navegación lateral: 0 en mobile (barra superior), fijo en md+ */
-:root { --nav-w: 0px; }
-@media (min-width: 768px) { :root { --nav-w: 92px; } }
+/* La navegación es una barra superior fija en todos los tamaños; no corre el layout */
+:root { --nav-w: 0px; --nav-h: 72px; }
 
 @media (pointer: fine) {
   a, button, input, textarea, select {

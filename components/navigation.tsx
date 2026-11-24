@@ -22,9 +22,8 @@ function isActive(pathname: string, href: string) {
 
 /**
  * Navegación principal.
- * - Desktop (md+): rail fijo a la izquierda con íconos, tooltip al hover y píldora animada en el activo.
+ * - Desktop (md+): barra superior fija con logo, links centrados (píldora animada en el activo) y extras a la derecha.
  * - Mobile: barra superior mínima + overlay a pantalla completa.
- * El resto del layout se corre con `--nav-w` (ver globals.css).
  */
 export function Navigation() {
   const pathname = usePathname()
@@ -55,74 +54,60 @@ export function Navigation() {
     <>
       <ContactFab />
 
-      {/* ===== Rail desktop ===== */}
+      {/* ===== Barra superior desktop ===== */}
       <motion.nav
-        initial={{ x: -90, opacity: 0 }}
-        animate={{ x: 0, opacity: 1 }}
+        initial={{ y: -40, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: EASE, delay: 0.15 }}
         aria-label="Principal"
-        className="hidden md:flex fixed left-0 top-0 z-50 h-[100dvh] w-[var(--nav-w)] flex-col items-center justify-between py-6 border-r border-t-border-light/30 bg-t-bg/90"
+        className="hidden md:flex fixed top-0 left-0 right-0 z-50 h-[var(--nav-h)] px-8 lg:px-12 items-center justify-between border-b border-t-border-light/40 bg-t-bg/85 backdrop-blur-md"
       >
         {/* Logo / monograma */}
         <TransitionLink
           href="/"
           aria-label="Federico Oviedo — inicio"
-          className="group relative grid place-items-center w-11 h-11 rounded-2xl bg-t-btn-bg text-t-btn-text overflow-hidden"
+          className="group relative grid place-items-center w-10 h-10 rounded-xl bg-t-btn-bg text-t-btn-text overflow-hidden"
         >
           <span className="absolute inset-0 grid place-items-center transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-full">
-            <Logo className="w-6 h-6" />
+            <Logo className="w-[22px] h-[22px]" />
           </span>
           <span className="absolute inset-0 grid place-items-center translate-y-full transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-y-0">
-            <Logo className="w-6 h-6" />
+            <Logo className="w-[22px] h-[22px]" />
           </span>
         </TransitionLink>
 
         {/* Items */}
-        <ul className="flex flex-col items-center gap-2">
+        <ul className="absolute left-1/2 -translate-x-1/2 flex items-center gap-1">
           {items.map((item, i) => {
             const active = isActive(pathname, item.href)
             const Icon = item.icon
             return (
               <motion.li
                 key={item.href}
-                initial={{ opacity: 0, x: -16 }}
-                animate={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, ease: EASE, delay: 0.45 + i * 0.07 }}
                 className="relative"
               >
                 <TransitionLink
                   href={item.href}
-                  aria-label={item.label}
                   aria-current={active ? 'page' : undefined}
-                  className={`group relative flex flex-col items-center justify-center gap-1.5 w-[72px] h-[58px] rounded-2xl transition-colors duration-300 ${
-                    active ? 'text-t-accent' : 'text-t-text-secondary hover:text-t-text'
+                  className={`group relative flex items-center gap-2 px-4 h-10 rounded-full text-[12px] font-semibold tracking-[0.14em] uppercase transition-colors duration-300 ${
+                    active ? 'text-t-text' : 'text-t-text-secondary hover:text-t-text'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="nav-pill"
                       transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                      className="absolute inset-0 rounded-2xl bg-t-card/90 border border-t-border-light/40"
-                    />
-                  )}
-                  {active && (
-                    <motion.span
-                      layoutId="nav-bar"
-                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                      className="absolute -left-[calc((var(--nav-w)-72px)/2)] top-1/2 -translate-y-1/2 w-[3px] h-7 rounded-r-full bg-t-accent"
+                      className="absolute inset-0 rounded-full bg-t-card border border-t-border-light/60"
                     />
                   )}
                   <Icon
                     strokeWidth={1.75}
-                    className="relative w-5 h-5 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-110 group-hover:-rotate-6 group-hover:-translate-y-0.5"
+                    className="relative w-4 h-4 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-rotate-6 group-hover:-translate-y-0.5"
                   />
-                  <span
-                    className={`relative text-[9px] font-semibold leading-none tracking-[0.14em] whitespace-nowrap transition-opacity duration-300 ${
-                      active ? 'opacity-100' : 'opacity-70 group-hover:opacity-100'
-                    }`}
-                  >
-                    {item.label}
-                  </span>
+                  <span className="relative whitespace-nowrap">{item.label}</span>
                 </TransitionLink>
               </motion.li>
             )
@@ -131,13 +116,13 @@ export function Navigation() {
 
         {/* Extras */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EASE, delay: 0.8 }}
-          className="flex flex-col items-center gap-4"
+          className="flex items-center gap-5"
         >
-          <LanguageSelector variant="rail" />
-          <ThemeSelector variant="rail" />
+          <LanguageSelector />
+          <ThemeSelector />
         </motion.div>
       </motion.nav>
 

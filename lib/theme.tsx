@@ -3,6 +3,7 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react'
 
 export type Theme =
+  | 'paper-white'
   | 'deep-forests'
   | 'underwater'
   | 'pink-horizon'
@@ -23,6 +24,15 @@ export interface ThemeData {
 }
 
 export const themes: ThemeData[] = [
+  {
+    code: 'paper-white',
+    name: 'Paper White',
+    imageUrl: '/themes/paper-white.jpg',
+    gifUrl: '/themes/paper-white.gif',
+    accent: '#111111',
+    author: 'xponentialdesign',
+    authorLink: 'https://giphy.com/gifs/minimal-mograph-illusion-YnHUPU2xUZ1pR4mEsu',
+  },
   {
     code: 'deep-forests',
     name: 'Deep Forests',
@@ -97,7 +107,7 @@ export const themes: ThemeData[] = [
   },
 ]
 
-const DEFAULT_THEME: Theme = 'no-angels'
+const DEFAULT_THEME: Theme = 'paper-white'
 const VALID_THEMES = themes.map((t) => t.code)
 
 type ThemeContextType = {
@@ -158,9 +168,15 @@ export function useTheme() {
  * sirve como video con sólo cambiar la extensión (≈50–100 KB) y los JPG admiten
  * transformaciones (w_, q_auto, f_auto) para thumbnails livianos.
  */
+/** Medios locales (en /public): no pasan por Cloudinary, se sirven tal cual. */
+export function isLocalMedia(t: ThemeData) {
+  return t.gifUrl.startsWith('/')
+}
 export function themeVideoUrls(t: ThemeData) {
+  if (isLocalMedia(t)) return { mp4: '', webm: '' }
   return { mp4: t.gifUrl.replace(/\.gif$/, '.mp4'), webm: t.gifUrl.replace(/\.gif$/, '.webm') }
 }
 export function themeThumbUrl(t: ThemeData, width = 400) {
+  if (isLocalMedia(t)) return t.imageUrl
   return t.imageUrl.replace('/image/upload/', `/image/upload/w_${width},q_auto,f_auto/`)
 }
