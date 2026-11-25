@@ -28,9 +28,10 @@ const BASE = {
 }
 /** Color del relleno que crece desde el mouse y del texto una vez cubierto. */
 const FILL = {
-  solid: { fill: 'bg-t-bg', text: 'group-hover:text-t-text' },
-  outline: { fill: 'bg-t-btn-bg', text: 'group-hover:text-t-btn-text' },
-  ghost: { fill: 'bg-t-btn-bg', text: 'group-hover:text-t-btn-text' },
+  // `hover:` y no `group-hover:`: en Tailwind v4 group-hover solo alcanza a los descendientes del .group
+  solid: { fill: 'bg-t-bg', text: 'hover:text-t-text' },
+  outline: { fill: 'bg-t-btn-bg', text: 'hover:text-t-btn-text' },
+  ghost: { fill: 'bg-t-btn-bg', text: 'hover:text-t-btn-text' },
 }
 
 /**
