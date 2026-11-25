@@ -3,37 +3,41 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { usePageTransition } from '@/lib/transition-context'
 
+const PANELS = [0, 1, 2, 3]
+const STAGGER = 0.04
+const DURATION = 0.42
+const EASE = [0.76, 0, 0.24, 1] as const
+
+/**
+ * Cuatro paneles verticales. En `exiting` suben desde abajo hasta tapar todo y se quedan
+ * así; cuando la página nueva ya está montada (`entering`) se retiran hacia arriba.
+ * Cada fase avisa al contexto al terminar, así el cambio de ruta y el destape van sincronizados.
+ */
 export default function TransitionOverlay() {
-  const { stage } = usePageTransition()
-  const show = stage === 'exiting' || stage === 'entering'
+  const { stage, onCovered, onRevealed } = usePageTransition()
+  const show = stage !== 'idle'
+  const last = PANELS.length - 1
 
   return (
     <AnimatePresence>
       {show && (
-        <motion.div
-          className="fixed inset-0 z-[999] pointer-events-none flex"
-          initial="initial"
-          animate="animate"
-          exit="exit"
-        >
-          {[0, 1, 2, 3].map((i) => (
+        <div className="fixed inset-0 z-[999] pointer-events-none flex">
+          {PANELS.map((i) => (
             <motion.div
               key={i}
-              className="flex-1 bg-t-transition origin-bottom"
+              className="flex-1 bg-t-transition"
+              style={{ originY: stage === 'exiting' ? 1 : 0 }}
               initial={{ scaleY: 0 }}
-              animate={{
-                scaleY: [0, 1, 1, 0],
-                originY: ['100%', '100%', '0%', '0%'],
-              }}
-              transition={{
-                duration: 0.7,
-                ease: [0.76, 0, 0.24, 1],
-                times: [0, 0.45, 0.55, 1],
-                delay: i * 0.03,
+              animate={{ scaleY: stage === 'exiting' ? 1 : 0 }}
+              transition={{ duration: DURATION, ease: EASE, delay: i * STAGGER }}
+              onAnimationComplete={() => {
+                if (i !== last) return
+                if (stage === 'exiting') onCovered()
+                else if (stage === 'entering') onRevealed()
               }}
             />
           ))}
-        </motion.div>
+        </div>
       )}
     </AnimatePresence>
   )

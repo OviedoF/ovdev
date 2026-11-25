@@ -17,6 +17,15 @@ export function scrollTo(target: string | HTMLElement | number, offset = 0) {
   window.scrollTo({ top, behavior: 'smooth' })
 }
 
+/** Vuelve arriba del todo. `immediate` salta sin animación (p. ej. al cambiar de página). */
+export function scrollToTop(immediate = false) {
+  if (lenis) {
+    lenis.scrollTo(0, { immediate, duration: immediate ? 0 : 1 })
+    return
+  }
+  window.scrollTo({ top: 0, behavior: immediate ? 'auto' : 'smooth' })
+}
+
 /** Pausa/reanuda el scroll suave (p. ej. mientras hay un modal abierto). */
 export function stopScroll() {
   lenis?.stop()
