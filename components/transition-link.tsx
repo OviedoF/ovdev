@@ -1,6 +1,6 @@
 'use client'
 
-import { type AnchorHTMLAttributes, useCallback } from 'react'
+import { forwardRef, type AnchorHTMLAttributes, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import { usePageTransition } from '@/lib/transition-context'
 
@@ -13,7 +13,10 @@ interface TransitionLinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElemen
  * Link con transición de página. Prefetchea la ruta al pasar el mouse o tocar
  * (antes del click) para que el cambio sea instantáneo cuando se destapan los paneles.
  */
-export default function TransitionLink({ href, children, onClick, onMouseEnter, onTouchStart, ...props }: TransitionLinkProps) {
+const TransitionLink = forwardRef<HTMLAnchorElement, TransitionLinkProps>(function TransitionLink(
+  { href, children, onClick, onMouseEnter, onTouchStart, ...props },
+  ref
+) {
   const { navigateTo, stage } = usePageTransition()
   const router = useRouter()
 
@@ -31,6 +34,7 @@ export default function TransitionLink({ href, children, onClick, onMouseEnter, 
 
   return (
     <a
+      ref={ref}
       href={href}
       onClick={handleClick}
       onMouseEnter={(e) => {
@@ -46,4 +50,6 @@ export default function TransitionLink({ href, children, onClick, onMouseEnter, 
       {children}
     </a>
   )
-}
+})
+
+export default TransitionLink

@@ -289,15 +289,37 @@
 /* La navegación es una barra superior fija en todos los tamaños; no corre el layout */
 :root { --nav-w: 0px; --nav-h: 72px; }
 
-@media (pointer: fine) {
-  a, button, input, textarea, select {
-    cursor: none;
+/* Cursor propio (components/cursor-follower.tsx): el nativo se oculta en todo el sitio con mouse */
+@media (pointer: fine) and (min-width: 768px) {
+  *, *::before, *::after {
+    cursor: none !important;
   }
+}
 
-  .theme-modal-open a,
-  .theme-modal-open button {
-    cursor: pointer;
-  }
+.cursor-ring-shape {
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  transition: width .25s cubic-bezier(.2,.8,.2,1), height .25s cubic-bezier(.2,.8,.2,1), border-radius .25s, background-color .25s, border-color .25s, opacity .25s;
+}
+.cursor-ring[data-state="link"] .cursor-ring-shape {
+  width: 52px;
+  height: 52px;
+  background: color-mix(in oklab, var(--t-cursor) 14%, transparent);
+}
+.cursor-ring[data-state="text"] .cursor-ring-shape {
+  width: 3px;
+  height: 26px;
+  border-radius: 2px;
+  background: var(--t-cursor);
+}
+.cursor-ring[data-down] .cursor-ring-shape {
+  width: 20px;
+  height: 20px;
+}
+.cursor-ring[data-state="link"][data-down] .cursor-ring-shape {
+  width: 40px;
+  height: 40px;
 }
 
 @keyframes navSlideDown {

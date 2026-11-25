@@ -1,12 +1,12 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, ArrowDown } from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
 import { useTranslation } from '@/lib/i18n'
 import { useTheme, themes } from '@/lib/theme'
 import { gsap, useGSAP, EASE_OUT } from '@/lib/gsap'
 import { scrollTo } from '@/components/smooth-scroll'
-import TransitionLink from '@/components/transition-link'
+import ActionButton from '@/components/brand/action-button'
 import ThemeVideo from '@/components/theme-video'
 import AsciiVisual, { type AsciiScene } from '@/components/home/ascii-visual'
 
@@ -19,19 +19,6 @@ const SERVICES: { key: AsciiScene; n: string }[] = [
 
 const CYCLE_MS = 4200
 const CHAR_MS = 0.045
-
-/** Reloj de Buenos Aires, en monoespaciada. */
-function LocalTime() {
-  const [time, setTime] = useState('')
-  useEffect(() => {
-    const fmt = new Intl.DateTimeFormat('es-AR', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Argentina/Buenos_Aires' })
-    const tick = () => setTime(fmt.format(new Date()))
-    tick()
-    const id = setInterval(tick, 15000)
-    return () => clearInterval(id)
-  }, [])
-  return <span className="tabular-nums">{time || '--:--'}</span>
-}
 
 /**
  * Hero: titular gigante con la palabra del servicio que se "tipea", lista numerada de
@@ -61,8 +48,7 @@ export default function HomeHeroV2() {
   useGSAP(
     () => {
       const tl = gsap.timeline({ defaults: { ease: EASE_OUT }, delay: 0.25 })
-      tl.fromTo('[data-meta]', { y: -10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.08 })
-        .fromTo('[data-line] > span', { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.12 }, 0.1)
+      tl.fromTo('[data-line] > span', { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.12 }, 0.1)
         .fromTo('[data-item]', { x: -14, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, stagger: 0.07 }, 0.6)
         .fromTo('[data-desc], [data-ctas]', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.1 }, 0.9)
         .fromTo('[data-visual]', { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 1.2 }, 0.5)
@@ -125,23 +111,8 @@ export default function HomeHeroV2() {
       )}
 
       <div data-hero-inner className="relative w-full max-w-[1400px] mx-auto">
-        {/* Meta */}
-        <div className="flex flex-wrap items-center justify-between gap-y-2 font-mono text-[11px] tracking-[0.16em] uppercase text-t-text-tertiary">
-          <span data-meta className="inline-flex items-center gap-2">
-            <span className="relative inline-flex w-2 h-2">
-              <span className="absolute inset-0 rounded-full bg-t-accent animate-ping opacity-60" />
-              <span className="relative rounded-full w-2 h-2 bg-t-accent" />
-            </span>
-            {t('home.v2.meta.available')}
-          </span>
-          <span data-meta className="hidden sm:inline">
-            {t('home.v2.meta.city')} · <LocalTime />
-          </span>
-          <span data-meta>{t('home.v2.meta.base')}</span>
-        </div>
-
         {/* Titular */}
-        <h1 className="mt-6 md:mt-8 font-black uppercase leading-[0.9] tracking-[-0.04em] text-[clamp(2.9rem,9.2vw,8.6rem)]">
+        <h1 className="font-black uppercase leading-[0.9] tracking-[-0.04em] text-[clamp(2.9rem,9.2vw,8.6rem)]">
           <div data-line className="overflow-hidden pb-[0.06em]">
             <span className="block">{t('home.v2.h1.a')}</span>
           </div>
@@ -199,19 +170,12 @@ export default function HomeHeroV2() {
             </p>
 
             <div data-ctas className="mt-6 flex flex-wrap items-center gap-3">
-              <TransitionLink
-                href="/contact"
-                className="group inline-flex items-center gap-2 pl-5 pr-4 h-12 rounded-full bg-t-btn-bg text-t-btn-text text-sm font-semibold tracking-wide transition-transform duration-300 hover:-translate-y-0.5"
-              >
+              <ActionButton href="/contact" variant="solid">
                 {t('home.v2.cta.primary')}
-                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={2} />
-              </TransitionLink>
-              <TransitionLink
-                href="/work"
-                className="inline-flex items-center h-12 px-5 rounded-full border border-t-border text-sm font-semibold tracking-wide text-t-text hover:bg-t-card transition-colors"
-              >
+              </ActionButton>
+              <ActionButton href="/work" variant="outline" icon={false}>
                 {t('home.v2.cta.secondary')}
-              </TransitionLink>
+              </ActionButton>
             </div>
           </div>
 
@@ -223,7 +187,6 @@ export default function HomeHeroV2() {
             <span className="absolute top-3 left-4 font-mono text-[10px] tracking-[0.18em] uppercase text-t-text-tertiary">
               /{svc.n} — {t(`home.v2.svc.${svc.key}`)}
             </span>
-            <span className="absolute top-3 right-4 font-mono text-[10px] tracking-[0.18em] uppercase text-t-text-tertiary">{t('home.v2.visual.tag')}</span>
             <div className="absolute inset-x-3 top-9 bottom-3">
               <AsciiVisual scene={svc.key} />
             </div>
@@ -232,12 +195,12 @@ export default function HomeHeroV2() {
 
         {/* Datos duros */}
         <div className="mt-8 md:mt-10 grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-5 border-t border-t-border-light/60 pt-5">
-          {(['base', 'exp', 'reply', 'care'] as const).map((k, i) => (
+          {(['idea', 'design', 'build', 'launch'] as const).map((k, i) => (
             <div key={k} data-stat>
               <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-t-text-tertiary">
-                0{i} — {t(`home.v2.stat.${k}.label`)}
+                0{i + 1} — {t(`home.v2.step.${k}.label`)}
               </p>
-              <p className="mt-1.5 text-sm md:text-[15px] font-medium text-t-text">{t(`home.v2.stat.${k}.value`)}</p>
+              <p className="mt-1.5 text-sm md:text-[15px] font-medium text-t-text">{t(`home.v2.step.${k}.value`)}</p>
             </div>
           ))}
         </div>
