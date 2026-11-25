@@ -60,7 +60,7 @@ export function Navigation() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: EASE, delay: 0.15 }}
         aria-label="Principal"
-        className="hidden md:flex fixed top-0 left-0 right-0 z-50 h-[var(--nav-h)] px-8 lg:px-12 items-center justify-between border-b border-t-border-light/40 bg-t-bg/85 backdrop-blur-md"
+        className="hidden md:flex fixed top-0 left-0 right-0 z-50 h-[var(--nav-h)] px-8 lg:px-12 items-center justify-between pointer-events-none [&>*]:pointer-events-auto"
       >
         {/* Logo / monograma */}
         <TransitionLink
@@ -77,7 +77,7 @@ export function Navigation() {
         </TransitionLink>
 
         {/* Items */}
-        <ul className="absolute left-1/2 -translate-x-1/2 flex items-center gap-1">
+        <ul className="absolute left-1/2 -translate-x-1/2 flex items-center gap-1 p-1 rounded-full bg-t-bg/80 backdrop-blur-md border border-t-border-light/50 shadow-[0_8px_30px_-16px_rgba(0,0,0,.35)]">
           {items.map((item, i) => {
             const active = isActive(pathname, item.href)
             const Icon = item.icon
@@ -92,7 +92,7 @@ export function Navigation() {
                 <TransitionLink
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
-                  className={`group relative flex items-center gap-2 px-4 h-10 rounded-full text-[12px] font-semibold tracking-[0.14em] uppercase transition-colors duration-300 ${
+                  className={`group relative flex items-center gap-2 px-4 h-9 rounded-full text-[12px] font-semibold tracking-[0.14em] uppercase transition-colors duration-300 ${
                     active ? 'text-t-text' : 'text-t-text-secondary hover:text-t-text'
                   }`}
                 >
@@ -100,7 +100,7 @@ export function Navigation() {
                     <motion.span
                       layoutId="nav-pill"
                       transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                      className="absolute inset-0 rounded-full bg-t-card border border-t-border-light/60"
+                      className="absolute inset-0 rounded-full bg-t-card"
                     />
                   )}
                   <Icon
