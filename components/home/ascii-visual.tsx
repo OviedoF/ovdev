@@ -186,10 +186,10 @@ const brand: Draw = (ctx, w, h, t) => {
   }
   // monograma
   ctx.fillStyle = '#fff'
-  ctx.font = `900 ${R * 0.78}px sans-serif`
+  ctx.font = `900 ${R * 0.66}px sans-serif`
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
-  ctx.fillText('Fo', cx, cy + R * 0.04)
+  ctx.fillText('OV', cx, cy + R * 0.04)
   // satélite
   const a = t * 1.1
   ctx.beginPath()

@@ -35,8 +35,8 @@ export default async function OpenGraphImage() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: 72,
-          background: '#271A9D',
-          color: '#FEFEFE',
+          background: '#FFFFFF',
+          color: '#0A0A0A',
           fontFamily: 'Geist, sans-serif',
         }}
       >
@@ -46,31 +46,31 @@ export default async function OpenGraphImage() {
               width: 132,
               height: 132,
               borderRadius: 34,
-              background: '#3AC2F3',
+              background: '#0A0A0A',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
             }}
           >
             <svg width="84" height="84" viewBox="0 0 64 64" fill="none">
-              <path d="M12 12v40M12 12h26M12 28h28" stroke="#1005A4" strokeWidth="8" strokeLinecap="round" />
-              <circle cx="40" cy="40" r="12" stroke="#1005A4" strokeWidth="8" />
+              <circle cx="21" cy="34" r="13" stroke="#FFFFFF" strokeWidth="8" />
+              <path d="M34 16l11 34 11-34" stroke="#FFFFFF" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <div style={{ fontSize: 30, letterSpacing: 6, color: '#b8a4e8', textTransform: 'uppercase' }}>Federico Oviedo</div>
-            <div style={{ fontSize: 24, color: '#7a68b8', marginTop: 8 }}>Diseño, desarrollo y mantenimiento</div>
+            <div style={{ fontSize: 30, letterSpacing: 6, color: '#3D3D3D', textTransform: 'uppercase' }}>{SITE_NAME}</div>
+            <div style={{ fontSize: 24, color: '#6B6B6B', marginTop: 8 }}>Webs y apps · apps móviles · SEO · marca</div>
           </div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ fontSize: 96, fontWeight: 700, lineHeight: 1, letterSpacing: -4 }}>Vos la idea,</div>
-          <div style={{ fontSize: 96, fontWeight: 700, lineHeight: 1, letterSpacing: -4, color: '#3AC2F3', marginTop: 8 }}>yo el resto.</div>
+          <div style={{ fontSize: 96, fontWeight: 700, lineHeight: 1, letterSpacing: -4, color: '#6B6B6B', marginTop: 8 }}>yo el resto.</div>
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 26, color: '#b8a4e8' }}>
-          <div style={{ display: 'flex' }}>Sitios web · apps móviles · sistemas a medida</div>
-          <div style={{ display: 'flex', color: '#3AC2F3' }}>Argentina · remoto</div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 26, color: '#3D3D3D' }}>
+          <div style={{ display: 'flex' }}>Diseño, desarrollo y mantenimiento</div>
+          <div style={{ display: 'flex', color: '#0A0A0A' }}>Argentina · remoto</div>
         </div>
       </div>
     ),

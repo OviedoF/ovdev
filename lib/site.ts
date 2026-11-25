@@ -10,7 +10,7 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : 'https://ovidev.vercel.app'
 
-export const SITE_NAME = 'Federico Oviedo'
+export const SITE_NAME = 'OV Studio'
 export const TAGLINE = 'Vos la idea, yo el resto'
 
 export function waLink(text: string) {

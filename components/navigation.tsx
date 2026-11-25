@@ -65,7 +65,7 @@ export function Navigation() {
         {/* Logo / monograma */}
         <TransitionLink
           href="/"
-          aria-label="Federico Oviedo — inicio"
+          aria-label="OV Studio — inicio"
           className="group relative grid place-items-center w-10 h-10 rounded-xl bg-t-btn-bg text-t-btn-text overflow-hidden"
         >
           <span className="absolute inset-0 grid place-items-center transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-full">
@@ -136,7 +136,7 @@ export function Navigation() {
       >
         <TransitionLink
           href="/"
-          aria-label="Federico Oviedo — inicio"
+          aria-label="OV Studio — inicio"
           className="grid place-items-center w-10 h-10 rounded-xl bg-t-btn-bg text-t-btn-text"
         >
           <Logo className="w-[22px] h-[22px]" />

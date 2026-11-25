@@ -1,12 +1,12 @@
 import type { SVGProps } from 'react'
 
 /**
- * Marca "Fo" — Federico Oviedo.
- * Ligadura F + o: el brazo medio de la F se convierte en la o.
+ * Marca "OV" — OV Studio.
+ * Ligadura O + V: el brazo izquierdo de la V nace del borde de la O.
  * Monocromo: hereda `currentColor`, así funciona sobre cualquiera de los temas.
  *
  * - `<Logo />` sin `title` es decorativo (aria-hidden): usalo dentro de links que ya tienen aria-label.
- * - `<Logo title="Federico Oviedo" />` se anuncia como imagen.
+ * - `<Logo title="OV Studio" />` se anuncia como imagen.
  */
 export function Logo({ title, className, ...props }: SVGProps<SVGSVGElement> & { title?: string }) {
   return (
@@ -20,8 +20,8 @@ export function Logo({ title, className, ...props }: SVGProps<SVGSVGElement> & {
       {...props}
     >
       {title && <title>{title}</title>}
-      <path d="M12 12v40M12 12h26M12 28h28" stroke="currentColor" strokeWidth="8" strokeLinecap="round" />
-      <circle cx="40" cy="40" r="12" stroke="currentColor" strokeWidth="8" />
+      <circle cx="21" cy="34" r="13" stroke="currentColor" strokeWidth="8" />
+      <path d="M34 16l11 34 11-34" stroke="currentColor" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
@@ -33,7 +33,7 @@ export function Wordmark({ className = '' }: { className?: string }) {
       <span className="grid place-items-center w-9 h-9 rounded-xl bg-t-btn-bg text-t-btn-text">
         <Logo className="w-5 h-5" />
       </span>
-      <span className="font-bold tracking-tight text-lg leading-none">Federico Oviedo</span>
+      <span className="font-bold tracking-tight text-lg leading-none">OV Studio</span>
     </span>
   )
 }

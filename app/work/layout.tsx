@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: { default: 'Trabajos', template: '%s | Federico Oviedo' },
+  title: { default: 'Trabajos', template: '%s | OV Studio' },
   description: 'Sitios web, apps móviles, tiendas online y sistemas a medida que hoy están en uso. Proyectos entregados en Argentina, Chile, Uruguay y México.',
   alternates: { canonical: '/work' },
 }
