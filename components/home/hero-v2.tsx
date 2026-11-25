@@ -207,7 +207,7 @@ export default function HomeHeroV2() {
       </div>
 
       <button
-        onClick={() => scrollTo('#story')}
+        onClick={() => scrollTo('#services')}
         className="absolute bottom-5 left-1/2 -translate-x-1/2 text-t-text-tertiary hover:text-t-accent transition-colors hidden md:inline-flex"
         aria-label={t('home.hero.scroll')}
         title={t('home.hero.scroll')}

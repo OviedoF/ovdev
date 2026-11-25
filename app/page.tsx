@@ -1,7 +1,7 @@
 import { Navigation } from '@/components/navigation'
 import PatternBg from '@/components/home/pattern-bg'
 import HomeHero from '@/components/home/hero-v2'
-import HomeStory from '@/components/home/story'
+import HomeServices from '@/components/home/services'
 import HomeDialog from '@/components/home/dialog'
 import HomeFaqTrio from '@/components/home/faq-trio'
 import HomeProjectsShowcase from '@/components/home/projects-showcase'
@@ -15,7 +15,7 @@ export default function Home() {
       <Navigation />
       <PatternBg />
       <HomeHero />
-      <HomeStory />
+      <HomeServices />
       <HomeDialog />
       <HomeFaqTrio />
       <HomeProjectsShowcase />
