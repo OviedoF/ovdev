@@ -384,3 +384,13 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes hero-caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 @keyframes hero-progress { from { width: 0%; } to { width: 100%; } }
 @keyframes hero-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* Cinta de palabras (components/home/marquee.tsx) */
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+section:hover > [style*="marquee"] { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  [style*="marquee"] { animation-play-state: paused !important; }
+}
