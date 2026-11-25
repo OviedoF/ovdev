@@ -357,3 +357,8 @@ html.lenis, html.lenis body { height: auto; }
 .animate-marquee-slow {
   animation: marquee-scroll 40s linear infinite;
 }
+
+/* Hero v2 */
+@keyframes hero-caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes hero-progress { from { width: 0%; } to { width: 100%; } }
+@keyframes hero-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
