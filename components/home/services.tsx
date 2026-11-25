@@ -30,8 +30,7 @@ export default function HomeServices() {
   const { t } = useTranslation()
   const ref = useRef<HTMLElement>(null)
   const [scrollIdx, setScrollIdx] = useState(0)
-  const [hoverIdx, setHoverIdx] = useState<number | null>(null)
-  const active = hoverIdx ?? scrollIdx
+  const active = scrollIdx
   const key = KEYS[active]
 
   useGSAP(
@@ -116,7 +115,7 @@ export default function HomeServices() {
 
             <div className="relative flex-1 grid grid-cols-12 gap-8 lg:gap-12 items-stretch pt-6">
               {/* Palabras gigantes */}
-              <ul className="col-span-7 lg:col-span-7 flex flex-col justify-center gap-1 lg:gap-2 select-none" onMouseLeave={() => setHoverIdx(null)}>
+              <ul className="col-span-7 lg:col-span-7 flex flex-col justify-center gap-1 lg:gap-2 select-none">
                 {KEYS.map((k, i) => {
                   const on = i === active
                   return (
@@ -124,9 +123,6 @@ export default function HomeServices() {
                       <button
                         type="button"
                         data-reveal
-                        onMouseEnter={() => setHoverIdx(i)}
-                        onFocus={() => setHoverIdx(i)}
-                        onBlur={() => setHoverIdx(null)}
                         onClick={() => {
                           const top = ref.current!.getBoundingClientRect().top + window.scrollY
                           const step = (ref.current!.offsetHeight - window.innerHeight) / KEYS.length
