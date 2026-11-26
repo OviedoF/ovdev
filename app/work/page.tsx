@@ -172,10 +172,14 @@ export default function WorkPage() {
           startPos = pos.x
           lastT = e.timeStamp
           vel = 0
-          track.setPointerCapture(e.pointerId)
+          // Sin setPointerCapture: si la fila captura el puntero, el click posterior cae sobre la fila
+          // y no sobre el enlace, y el tile deja de navegar. Se escucha el resto del gesto en window.
+          window.addEventListener('pointermove', onMove)
+          window.addEventListener('pointerup', onUp)
+          window.addEventListener('pointercancel', onUp)
           track.classList.add('cursor-grabbing')
         }
-        const onMove = (e: PointerEvent) => {
+        function onMove(e: PointerEvent) {
           if (!dragging) return
           const dx = e.clientX - startX
           if (Math.abs(dx) > 5) moved = true
@@ -186,11 +190,13 @@ export default function WorkPage() {
           lastX = e.clientX
           lastT = e.timeStamp
         }
-        const onUp = (e: PointerEvent) => {
+        function onUp(e: PointerEvent) {
           if (!dragging) return
           dragging = false
           track.classList.remove('cursor-grabbing')
-          if (track.hasPointerCapture(e.pointerId)) track.releasePointerCapture(e.pointerId)
+          window.removeEventListener('pointermove', onMove)
+          window.removeEventListener('pointerup', onUp)
+          window.removeEventListener('pointercancel', onUp)
           // inercia: sigue en la dirección del gesto y se frena; después el marquee retoma suave
           const throwX = gsap.utils.clamp(-w, w, vel * 260)
           speed.v = 0
@@ -211,16 +217,13 @@ export default function WorkPage() {
           }
         }
         track.addEventListener('pointerdown', onDown)
-        track.addEventListener('pointermove', onMove)
-        track.addEventListener('pointerup', onUp)
-        track.addEventListener('pointercancel', onUp)
         track.addEventListener('click', onClick, true)
         track.addEventListener('dragstart', (e) => e.preventDefault()) // que la imagen no se "levante"
         cleanups.push(() => {
           track.removeEventListener('pointerdown', onDown)
-          track.removeEventListener('pointermove', onMove)
-          track.removeEventListener('pointerup', onUp)
-          track.removeEventListener('pointercancel', onUp)
+          window.removeEventListener('pointermove', onMove)
+          window.removeEventListener('pointerup', onUp)
+          window.removeEventListener('pointercancel', onUp)
           track.removeEventListener('click', onClick, true)
         })
 
