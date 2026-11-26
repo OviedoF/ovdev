@@ -23,7 +23,7 @@ const RADIUS = 3.0
 const STEP = Math.PI / 4
 const PLANE_W = 2.05
 const PLANE_H = PLANE_W * 0.625 // 16:10
-const SCROLL_PER_ITEM = 420 // px de scroll por proyecto (pin)
+const SCROLL_PER_ITEM = 340 // px de scroll por proyecto (pin); con 6 proyectos el pin dura ~1700px
 
 /* ------------------------------------------------------------------ */
 /* Shader: curvatura leve + distorsión "líquida" al hover + dimming    */
@@ -306,11 +306,7 @@ export default function Projects3D() {
         {/* Overlay DOM */}
         <div className="pointer-events-none absolute inset-0 flex flex-col justify-between px-6 md:px-12 lg:px-20 py-10 md:py-12">
           <div className="flex items-start justify-between">
-            <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-t-text-tertiary">
-              <span className="font-mono text-t-accent">03</span>
-              <span className="w-8 h-px bg-t-accent/60" />
-              {t('home.projects.label')}
-            </p>
+            <p className="text-xs uppercase tracking-widest text-t-text-tertiary">{t('home.projects.label')}</p>
             <p className="font-mono text-xs text-t-text-tertiary tabular-nums">
               <span className="text-t-text">{String(active + 1).padStart(2, '0')}</span> / {String(n).padStart(2, '0')}
             </p>
@@ -331,19 +327,28 @@ export default function Projects3D() {
               </button>
             </div>
 
-            <div className="hidden md:flex flex-col items-end gap-4">
-              <div className="flex items-center gap-2">
+            {/* Indice: una regla con un numero en mono por proyecto, el activo en acento */}
+            <div className="hidden md:flex flex-col items-end gap-3">
+              <ol className="flex items-stretch border-t border-t-border-light/60">
                 {featured.map((p, i) => (
-                  <button
-                    key={p.slug}
-                    type="button"
-                    aria-label={p.title}
-                    onClick={() => goTo(i)}
-                    className={`pointer-events-auto h-1.5 rounded-full transition-all duration-500 ${i === active ? 'w-8 bg-t-accent' : 'w-3 bg-t-border-light/60 hover:bg-t-text-tertiary'}`}
-                  />
+                  <li key={p.slug}>
+                    <button
+                      type="button"
+                      aria-label={p.title}
+                      aria-current={i === active ? 'true' : undefined}
+                      onClick={() => goTo(i)}
+                      className={`pointer-events-auto relative block px-3 pt-2.5 pb-0.5 font-mono text-[11px] tabular-nums transition-colors duration-300 ${i === active ? 'text-t-accent' : 'text-t-text-tertiary hover:text-t-text'}`}
+                    >
+                      <span aria-hidden className={`absolute left-0 right-0 top-[-1px] h-px bg-t-accent transition-opacity duration-300 ${i === active ? 'opacity-100' : 'opacity-0'}`} />
+                      {String(i + 1).padStart(2, '0')}
+                    </button>
+                  </li>
                 ))}
-              </div>
-              <p className="text-[11px] uppercase tracking-[0.18em] text-t-text-tertiary">{t('home.projects.hint')}</p>
+              </ol>
+              <p className="flex items-baseline gap-3 font-mono text-[11px] text-t-text-tertiary">
+                <span aria-hidden>&mdash;</span>
+                {t('home.projects.hint')}
+              </p>
             </div>
           </div>
         </div>

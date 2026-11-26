@@ -1,5 +1,4 @@
 import { Navigation } from '@/components/navigation'
-import PatternBg from '@/components/home/pattern-bg'
 import HomeHero from '@/components/home/hero-v2'
 import HomeMarquee from '@/components/home/marquee'
 import HomeServices from '@/components/home/services'
@@ -14,7 +13,6 @@ export default function Home() {
   return (
     <main className="min-h-screen">
       <Navigation />
-      <PatternBg />
       <HomeHero />
       <HomeMarquee />
       <HomeServices />

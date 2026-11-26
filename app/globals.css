@@ -230,6 +230,7 @@
 @theme inline {
   --font-sans: 'Geist', 'Geist Fallback';
   --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --font-serif: var(--font-serif-display), 'Times New Roman', serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -394,3 +395,23 @@ section:hover > [style*="marquee"] { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   [style*="marquee"] { animation-play-state: paused !important; }
 }
+
+/* ---- Cuerpo de las notas del blog (Markdown) ---- */
+.prose-ov { color: var(--t-text-secondary); font-size: 1.0625rem; line-height: 1.75; max-width: 64ch; }
+@media (min-width: 768px) { .prose-ov { font-size: 1.1875rem; } }
+.prose-ov > * + * { margin-top: 1.25em; }
+.prose-ov h2 { margin-top: 2.4em; font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; color: var(--t-text); }
+.prose-ov h3 { margin-top: 1.8em; font-size: 1.2em; font-weight: 700; letter-spacing: -0.015em; color: var(--t-text); }
+.prose-ov strong { color: var(--t-text); font-weight: 600; }
+.prose-ov a { color: var(--t-accent); text-decoration: underline; text-underline-offset: 4px; }
+.prose-ov ul, .prose-ov ol { padding-left: 0; list-style: none; border-top: 1px solid color-mix(in srgb, var(--t-border-light) 60%, transparent); }
+.prose-ov li { position: relative; padding: 0.7em 0 0.7em 1.75em; border-bottom: 1px solid color-mix(in srgb, var(--t-border-light) 60%, transparent); }
+.prose-ov ul li::before { content: '4'; position: absolute; left: 0; top: 0.9em; font-family: var(--font-mono); font-size: 11px; color: var(--t-text-tertiary); }
+.prose-ov ol { counter-reset: item; }
+.prose-ov ol li::before { counter-increment: item; content: counter(item); position: absolute; left: 0; top: 0.95em; font-family: var(--font-mono); font-size: 11px; color: var(--t-text-tertiary); }
+.prose-ov blockquote { border-left: 1px solid var(--t-accent); padding-left: 1.25em; color: var(--t-text); font-weight: 500; }
+.prose-ov code { font-family: var(--font-mono); font-size: 0.85em; background: var(--t-card); padding: 0.1em 0.4em; border-radius: 4px; }
+.prose-ov pre { background: var(--t-card); padding: 1.25em; border-radius: 6px; overflow-x: auto; }
+.prose-ov pre code { background: none; padding: 0; }
+.prose-ov hr { border: 0; border-top: 1px solid var(--t-border-light); margin: 2.5em 0; }
+.prose-ov img { max-width: 100%; height: auto; border-radius: 6px; }

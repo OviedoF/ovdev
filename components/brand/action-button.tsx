@@ -19,6 +19,8 @@ type Props = {
   className?: string
   disabled?: boolean
   'aria-label'?: string
+  target?: string
+  rel?: string
 }
 
 const BASE = {

@@ -27,6 +27,8 @@ const TransitionLink = forwardRef<HTMLAnchorElement, TransitionLinkProps>(functi
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     // Dejar que el navegador maneje nueva pestaña / modificadores
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+    // Enlaces externos (WhatsApp, mailto, etc.): sin transición, los maneja el navegador
+    if (!href.startsWith('/')) return
     e.preventDefault()
     onClick?.(e)
     if (stage === 'idle') navigateTo(href)

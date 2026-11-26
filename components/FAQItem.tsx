@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
 
 interface FAQItemProps {
   question: string
@@ -9,48 +8,33 @@ interface FAQItemProps {
   isOpen?: boolean
 }
 
+/**
+ * Pregunta con regla: la respuesta se despliega con una transición de grid-rows (sin librerías).
+ * El signo +/− gira al abrir.
+ */
 export default function FAQItem({ question, answer, isOpen: initialIsOpen = false }: FAQItemProps) {
-  const [isOpen, setIsOpen] = useState(initialIsOpen)
+  const [open, setOpen] = useState(initialIsOpen)
 
   return (
-    <div className="border-t border-t-border-light/50 py-2">
-      {/* Botón */}
-      <button 
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-full py-6 flex items-center justify-between text-left group"
-      >
-        {/* Pregunta */}
-        <span className="text-xl md:text-2xl font-normal pr-8 transition-all group-hover:opacity-80">
+    <div className="border-b border-t-border-light/60">
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="group w-full py-6 md:py-7 flex items-baseline gap-5 text-left">
+        <span aria-hidden className="font-mono text-[11px] text-t-text-tertiary transition-transform duration-300 group-hover:translate-x-1">&mdash;</span>
+        <span className="flex-1 text-[clamp(1.25rem,2.2vw,1.75rem)] font-semibold tracking-[-0.02em] leading-[1.15] text-t-text group-hover:text-t-accent transition-colors">
           {question}
         </span>
-
-        {/* Icono */}
-        <motion.span
-          animate={{ rotate: isOpen ? 180 : 0 }}
-          transition={{ duration: 0.3, ease: "easeOut" }}
-          className="text-3xl flex-shrink-0 transition-transform group-hover:scale-110"
+        <span
+          aria-hidden
+          className={`relative self-center w-4 h-4 shrink-0 text-t-text-tertiary transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${open ? 'rotate-45' : ''}`}
         >
-          {isOpen ? '−' : '+'}
-        </motion.span>
+          <span className="absolute left-0 top-1/2 w-full h-px bg-current -translate-y-1/2" />
+          <span className="absolute top-0 left-1/2 h-full w-px bg-current -translate-x-1/2" />
+        </span>
       </button>
-
-      {/* Respuesta */}
-      <AnimatePresence initial={false}>
-        {isOpen && answer && (
-          <motion.div
-            key="content"
-            initial={{ opacity: 0, height: 0, y: -10 }}
-            animate={{ opacity: 1, height: "auto", y: 0 }}
-            exit={{ opacity: 0, height: 0, y: -10 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
-            className="overflow-hidden"
-          >
-            <div className="pb-6 text-lg text-t-text-secondary leading-relaxed max-w-3xl">
-              {answer}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+        <div className="overflow-hidden">
+          <p className={`pb-7 pl-9 text-base md:text-lg text-t-text-secondary leading-relaxed max-w-[60ch] transition-opacity duration-500 ${open ? 'opacity-100' : 'opacity-0'}`}>{answer}</p>
+        </div>
+      </div>
     </div>
   )
 }

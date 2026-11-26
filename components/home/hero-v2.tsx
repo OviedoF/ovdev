@@ -10,12 +10,7 @@ import ActionButton from '@/components/brand/action-button'
 import ThemeVideo from '@/components/theme-video'
 import AsciiVisual, { type AsciiScene } from '@/components/home/ascii-visual'
 
-const SERVICES: { key: AsciiScene; n: string }[] = [
-  { key: 'web', n: '01' },
-  { key: 'mobile', n: '02' },
-  { key: 'seo', n: '03' },
-  { key: 'brand', n: '04' },
-]
+const SERVICES: { key: AsciiScene }[] = [{ key: 'web' }, { key: 'mobile' }, { key: 'seo' }, { key: 'brand' }]
 
 const CYCLE_MS = 4200
 const CHAR_MS = 0.045
@@ -146,7 +141,6 @@ export default function HomeHeroV2() {
                         on ? 'text-t-text' : 'text-t-text-tertiary hover:text-t-text-secondary'
                       }`}
                     >
-                      <span className="font-mono text-[11px] tracking-[0.16em]">/{s.n}</span>
                       <span className="text-[1.05rem] md:text-[1.15rem] font-semibold tracking-tight">{t(`home.v2.svc.${s.key}`)}</span>
                       <span
                         className={`ml-auto w-1.5 h-1.5 rounded-full bg-t-accent transition-opacity duration-300 ${on ? 'opacity-100' : 'opacity-0'}`}
@@ -185,7 +179,7 @@ export default function HomeHeroV2() {
               <span key={c} aria-hidden className={`absolute w-4 h-4 border-t-border-light ${c}`} />
             ))}
             <span className="absolute top-3 left-4 font-mono text-[10px] tracking-[0.18em] uppercase text-t-text-tertiary">
-              /{svc.n} — {t(`home.v2.svc.${svc.key}`)}
+              {t(`home.v2.svc.${svc.key}`)}
             </span>
             <div className="absolute inset-x-3 top-9 bottom-3">
               <AsciiVisual scene={svc.key} />

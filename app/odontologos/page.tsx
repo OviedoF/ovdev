@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 import { CalendarDays, ClipboardList, FileSignature, Receipt, Smile, Users } from 'lucide-react'
 import NicheLanding from '@/components/landing/niche-landing'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Sistema de gestión para clínicas dentales',
-  description:
-    'Turnos, historia clínica, odontograma y factura electrónica AFIP en un solo sistema, hecho a medida para tu clínica. Ya lo armé para Dental Digital.',
-  alternates: { canonical: '/odontologos' },
-}
+  description: 'Turnos, historia clínica, odontograma y factura electrónica AFIP en un solo sistema, hecho a medida para tu clínica. Ya lo armé para Dental Digital.',
+  path: '/odontologos',
+})
 
 export default function OdontologosPage() {
   return (

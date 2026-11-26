@@ -128,6 +128,8 @@ export default function WorkPage() {
           // ancho proporcional al alto de la fila
           tileW = Math.round(track.offsetHeight * WIDTH_FACTOR)
           track.style.setProperty('--tile-w', `${tileW}px`)
+          // Ancho en px en cada tile: si queda como `var(--tile-w)`, GSAP lee 0 al primer hover y el tile colapsa
+          gsap.set(track.querySelectorAll('[data-tile]'), { width: tileW })
           const w = copy.offsetWidth + parseFloat(getComputedStyle(track).gap || '0')
           const dir = i % 2 === 0 ? -1 : 1
           gsap.set(track, { x: dir === -1 ? 0 : -w })
@@ -195,9 +197,9 @@ export default function WorkPage() {
       <PatternBg />
 
       {/* ===== HEADER: título + filtros ===== */}
-      <header data-pattern="dots" className="shrink-0 px-6 md:px-12 lg:px-20 pt-24 md:pt-10 pb-4 md:pb-6">
+      <header data-pattern="dots" className="shrink-0 px-6 md:px-12 lg:px-20 pt-24 md:pt-[calc(var(--nav-h)+1.25rem)] pb-4 md:pb-6">
         <div className="max-w-[1400px] mx-auto md:pr-56">
-          <h1 className="text-[clamp(1.7rem,3.4vw,2.9rem)] font-bold leading-[1.02] tracking-[-0.03em] text-white">
+          <h1 className="text-[clamp(1.7rem,3.4vw,2.9rem)] font-bold leading-[1.02] tracking-[-0.03em] text-t-text">
             <RevealWords text={title} onScroll={false} delay={0.1} />
           </h1>
           <RevealBlock delay={0.45} y={12}>

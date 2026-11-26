@@ -86,24 +86,23 @@ export default function HomeProjects() {
               href={`/work/${p.slug}`}
               className="group shrink-0 snap-start w-[78vw] sm:w-[60vw] md:w-[44vw] lg:w-[36vw] max-w-[560px]"
             >
-              <div className="relative aspect-[4/3] rounded-3xl overflow-hidden bg-t-card border border-t-border-light/40">
+              {/* Numero y categoria sobre una regla, como el resto de la home */}
+              <div className="flex items-baseline justify-between gap-4 pb-2.5 border-b border-t-border-light/60">
+                <span className="font-mono text-[11px] text-t-text-tertiary tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+                <span className="text-[11px] uppercase tracking-widest text-t-text-tertiary line-clamp-1">{p.categories.split('•')[0]?.trim()}</span>
+              </div>
+              <div className="relative mt-3 aspect-[16/10] overflow-hidden rounded-md bg-t-card">
                 <img
                   src={p.image}
                   alt={p.title}
                   loading={i < 2 ? 'eager' : 'lazy'}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[1.04]"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[1.03]"
                 />
-                <span className="absolute top-4 left-4 text-[11px] font-mono text-t-text/80 bg-t-bg/60 backdrop-blur px-2.5 py-1 rounded-full">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
               </div>
-              <div className="mt-4 flex items-start justify-between gap-4">
-                <div>
-                  <h3 className="text-lg md:text-xl font-bold tracking-tight group-hover:text-t-accent transition-colors">.{p.title}</h3>
-                  <p className="text-xs md:text-sm text-t-text-tertiary mt-1 line-clamp-1">{p.categories}</p>
-                </div>
-                <span className="text-xs text-t-text-tertiary whitespace-nowrap mt-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                  {t('home.projects.view')} →
+              <div className="mt-3 flex items-baseline justify-between gap-4 border-b border-t-border-light/60 pb-3">
+                <h3 className="text-lg md:text-xl font-bold tracking-[-0.02em] leading-tight group-hover:text-t-accent transition-colors">{p.title}</h3>
+                <span className="font-mono text-[11px] text-t-text-tertiary whitespace-nowrap translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300">
+                  {t('home.projects.view')} &rarr;
                 </span>
               </div>
             </TransitionLink>

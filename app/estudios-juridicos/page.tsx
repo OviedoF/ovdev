@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 import { BarChart3, CalendarDays, FileSearch, FileSignature, FolderOpen, Wallet } from 'lucide-react'
 import NicheLanding from '@/components/landing/niche-landing'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Sistema de gestión para estudios jurídicos',
-  description:
-    'Expedientes, plazos, cobranzas, firma electrónica y documentos con OCR en un solo sistema, hecho a medida para tu estudio. Lo armé para Saucedo Abogados.',
-  alternates: { canonical: '/estudios-juridicos' },
-}
+  description: 'Expedientes, plazos, cobranzas, firma electrónica y documentos con OCR en un solo sistema, hecho a medida para tu estudio. Lo armé para Saucedo Abogados.',
+  path: '/estudios-juridicos',
+})
 
 export default function EstudiosJuridicosPage() {
   return (

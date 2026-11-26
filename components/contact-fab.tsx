@@ -13,12 +13,8 @@ export function ContactButton({ className = '' }: { className?: string }) {
   return (
     <TransitionLink
       href="/contact"
-      className={`group inline-flex items-center gap-2.5 pl-5 pr-4 py-3 rounded-full bg-t-accent text-t-bg font-semibold text-sm tracking-tight whitespace-nowrap shadow-[0_16px_40px_-14px_var(--t-accent)] transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:scale-[1.06] ${className}`}
+      className={`group inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-t-accent text-t-bg font-semibold text-sm tracking-tight whitespace-nowrap shadow-[0_16px_40px_-14px_var(--t-accent)] transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:scale-[1.06] ${className}`}
     >
-      <span className="relative flex w-2 h-2">
-        <span className="absolute inset-0 rounded-full bg-t-bg/60 animate-ping" />
-        <span className="relative w-2 h-2 rounded-full bg-t-bg" />
-      </span>
       {t('fab.label')}
       <ArrowUpRight
         className="w-4 h-4 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
