@@ -123,30 +123,106 @@ export default function WorkPage() {
 
       tracks.forEach((track, i) => {
         const copy = track.firstElementChild as HTMLElement // primera copia: define el ancho del loop
+        const dir = i % 2 === 0 ? -1 : 1
         let tileW = 0
+        let w = 0
+        // Posición del track. El marquee la avanza cada frame; el arrastre la pisa directamente.
+        const pos = { x: 0 }
+        const speed = { v: 1 } // 0 = quieto, 1 = velocidad normal (se anima al hover y al soltar)
+        let wrap = gsap.utils.wrap(-1, 0)
+        let dragging = false
+        let inertia: gsap.core.Tween | null = null
+
+        const apply = () => gsap.set(track, { x: wrap(pos.x) })
+
         const build = () => {
-          // ancho proporcional al alto de la fila
           tileW = Math.round(track.offsetHeight * WIDTH_FACTOR)
           track.style.setProperty('--tile-w', `${tileW}px`)
           // Ancho en px en cada tile: si queda como `var(--tile-w)`, GSAP lee 0 al primer hover y el tile colapsa
           gsap.set(track.querySelectorAll('[data-tile]'), { width: tileW })
-          const w = copy.offsetWidth + parseFloat(getComputedStyle(track).gap || '0')
-          const dir = i % 2 === 0 ? -1 : 1
-          gsap.set(track, { x: dir === -1 ? 0 : -w })
+          w = copy.offsetWidth + parseFloat(getComputedStyle(track).gap || '0')
+          wrap = gsap.utils.wrap(-w, 0)
           // filas arrancan desfasadas para que las costuras no coincidan
-          const wrap = gsap.utils.wrap(-w, 0)
-          const tl = gsap.to(track, {
-            x: `${dir === -1 ? '-=' : '+='}${w}`,
-            duration: w / SPEED,
-            ease: 'none',
-            repeat: -1,
-            modifiers: { x: (x: string) => `${wrap(parseFloat(x))}px` },
-          })
-          tl.progress((i * 0.37) % 1)
-          return tl
+          pos.x = -w * ((i * 0.37) % 1)
+          apply()
         }
-        let tween = build()
-        cleanups.push(() => tween.kill())
+        build()
+
+        const tick = (_t: number, dt: number) => {
+          if (dragging) return
+          pos.x += dir * SPEED * (dt / 1000) * speed.v
+          apply()
+        }
+        gsap.ticker.add(tick)
+        cleanups.push(() => gsap.ticker.remove(tick))
+
+        // ---- Arrastre: la fila se mueve con el mouse o el dedo y sigue un poco al soltar
+        let startX = 0
+        let startPos = 0
+        let lastX = 0
+        let lastT = 0
+        let vel = 0
+        let moved = false
+        const onDown = (e: PointerEvent) => {
+          if (e.button !== 0 && e.pointerType === 'mouse') return
+          inertia?.kill()
+          dragging = true
+          moved = false
+          startX = lastX = e.clientX
+          startPos = pos.x
+          lastT = e.timeStamp
+          vel = 0
+          track.setPointerCapture(e.pointerId)
+          track.classList.add('cursor-grabbing')
+        }
+        const onMove = (e: PointerEvent) => {
+          if (!dragging) return
+          const dx = e.clientX - startX
+          if (Math.abs(dx) > 5) moved = true
+          pos.x = startPos + dx
+          apply()
+          const dt = e.timeStamp - lastT
+          if (dt > 0) vel = (e.clientX - lastX) / dt // px/ms
+          lastX = e.clientX
+          lastT = e.timeStamp
+        }
+        const onUp = (e: PointerEvent) => {
+          if (!dragging) return
+          dragging = false
+          track.classList.remove('cursor-grabbing')
+          if (track.hasPointerCapture(e.pointerId)) track.releasePointerCapture(e.pointerId)
+          // inercia: sigue en la dirección del gesto y se frena; después el marquee retoma suave
+          const throwX = gsap.utils.clamp(-w, w, vel * 260)
+          speed.v = 0
+          inertia = gsap.to(pos, {
+            x: pos.x + throwX,
+            duration: 0.9,
+            ease: 'power3.out',
+            onUpdate: apply,
+            onComplete: () => gsap.to(speed, { v: 1, duration: 1.2, ease: 'power2.inOut' }),
+          })
+        }
+        // si hubo arrastre, el click que sigue no debe navegar
+        const onClick = (e: MouseEvent) => {
+          if (moved) {
+            e.preventDefault()
+            e.stopPropagation()
+            moved = false
+          }
+        }
+        track.addEventListener('pointerdown', onDown)
+        track.addEventListener('pointermove', onMove)
+        track.addEventListener('pointerup', onUp)
+        track.addEventListener('pointercancel', onUp)
+        track.addEventListener('click', onClick, true)
+        track.addEventListener('dragstart', (e) => e.preventDefault()) // que la imagen no se "levante"
+        cleanups.push(() => {
+          track.removeEventListener('pointerdown', onDown)
+          track.removeEventListener('pointermove', onMove)
+          track.removeEventListener('pointerup', onUp)
+          track.removeEventListener('pointercancel', onUp)
+          track.removeEventListener('click', onClick, true)
+        })
 
         if (desktop) {
           // hover: frena la fila y expande el tile (en las dos copias, así el loop sigue siendo simétrico)
@@ -159,12 +235,13 @@ export default function WorkPage() {
             current = slug
             if (slug) {
               gsap.to(track.querySelectorAll(`[data-tile="${slug}"]`), { width: Math.round(tileW * HOVER_FACTOR), duration: 0.6, ease: 'power3.inOut', overwrite: true })
-              gsap.to(tween, { timeScale: 0, duration: 0.7, ease: 'power2.out', overwrite: true })
-            } else {
-              gsap.to(tween, { timeScale: 1, duration: 0.9, ease: 'power2.in', overwrite: true })
+              gsap.to(speed, { v: 0, duration: 0.7, ease: 'power2.out', overwrite: true })
+            } else if (!inertia || !inertia.isActive()) {
+              gsap.to(speed, { v: 1, duration: 0.9, ease: 'power2.in', overwrite: true })
             }
           }
           const onOver = (e: MouseEvent) => {
+            if (dragging) return
             const tile = (e.target as HTMLElement).closest<HTMLElement>('[data-tile]')
             if (tile && !tile.classList.contains('pointer-events-none')) expand(tile.dataset.tile!)
           }
@@ -178,10 +255,7 @@ export default function WorkPage() {
         }
 
         // recalcular el loop si cambia el tamaño de la ventana
-        const ro = new ResizeObserver(() => {
-          tween.kill()
-          tween = build()
-        })
+        const ro = new ResizeObserver(() => build())
         ro.observe(wall)
         cleanups.push(() => ro.disconnect())
       })
@@ -238,7 +312,7 @@ export default function WorkPage() {
             {/* fundidos laterales */}
             <div className="pointer-events-none absolute inset-y-0 left-0 w-10 md:w-24 z-10" style={{ background: 'linear-gradient(to right, var(--t-bg), transparent)' }} />
             <div className="pointer-events-none absolute inset-y-0 right-0 w-10 md:w-24 z-10" style={{ background: 'linear-gradient(to left, var(--t-bg), transparent)' }} />
-            <div data-track className="flex h-full gap-1.5 md:gap-2 will-change-transform">
+            <div data-track className="flex h-full gap-1.5 md:gap-2 will-change-transform cursor-grab select-none touch-pan-y">
               {[0, 1].map((copy) => (
                 <div key={copy} className="flex h-full gap-1.5 md:gap-2 shrink-0" aria-hidden={copy === 1}>
                   {row.map((p) => (
