@@ -9,7 +9,7 @@ import TransitionLink from '@/components/transition-link'
 import { RevealWords } from './reveal'
 
 // Destacados de la home (orden = orden de aparición)
-const FEATURED = ['petnder', 'controla2', 'saucedo-abogados', 'dental-digital', 'fuku-shop', 'biznes']
+const FEATURED = ['cotixa', 'mantify', 'petnder', 'controla2', 'saucedo-abogados', 'fuku-shop', 'biznes']
 
 const FEATURED_PROJECTS = FEATURED.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean) as typeof projects
 /**

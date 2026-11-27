@@ -16,7 +16,7 @@ import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
 /* Config                                                              */
 /* ------------------------------------------------------------------ */
 
-const FEATURED = ['petnder', 'controla2', 'saucedo-abogados', 'dental-digital', 'fuku-shop', 'biznes']
+const FEATURED = ['cotixa', 'mantify', 'petnder', 'controla2', 'saucedo-abogados', 'fuku-shop', 'biznes']
 const FEATURED_PROJECTS = FEATURED.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean) as typeof projects
 const RADIUS = 3.0
 /** Separación angular entre proyectos: 45° → los vecinos se ven a los costados, los demás quedan de canto/atrás */
