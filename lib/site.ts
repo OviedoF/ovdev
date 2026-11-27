@@ -3,12 +3,8 @@
 export const EMAIL = 'oviedofederico39@gmail.com'
 export const WHATSAPP = '543492621665'
 
-/** URL pública. Se puede pisar con NEXT_PUBLIC_SITE_URL (p. ej. cuando haya dominio propio). */
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL
-  ? process.env.NEXT_PUBLIC_SITE_URL
-  : process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : 'https://ovidev.vercel.app'
+/** URL pública. El dominio propio es el valor por defecto; NEXT_PUBLIC_SITE_URL lo pisa (p. ej. en un preview). */
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://ovstudio.tech'
 
 export const SITE_NAME = 'OV Studio'
 export const TAGLINE = 'Vos la idea, yo el resto'
