@@ -7,15 +7,12 @@ export const maintenance: Record<string, Record<string, string>> = {
   es: {
     'nav.plans': 'PLANES',
 
-    'mant.hero.label': 'Plan mensual',
     'mant.hero.title': 'Vos usás el sistema. Yo lo mantengo andando.',
     'mant.hero.sub': 'Servidor, dominio, copias de seguridad, errores y ajustes, todo en una cuota mensual. Tres planes según lo que tengas y lo que necesites.',
     'mant.hero.note': 'Sin permanencia. Cambiás de plan o lo das de baja cuando quieras.',
 
     'mant.month': '/mes',
     'mant.server': 'Servidor incluido',
-    'mant.included': 'Qué incluye',
-    'mant.times': 'Tiempos de respuesta',
     'mant.times.down': 'Sitio caído',
     'mant.times.bug': 'Error normal',
     'mant.times.tweak': 'Ajuste',
@@ -73,7 +70,6 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.choose.2': 'Tu negocio depende del sistema: ventas, turnos, pedidos, usuarios.',
     'mant.choose.3': 'Además querés invertir en anuncios y saber qué te devuelve cada peso.',
 
-    'mant.cmp.label': 'Comparativa',
     'mant.cmp.title': 'Los tres planes, lado a lado',
     'mant.cmp.r1': 'Servidor',
     'mant.cmp.r1.b': '1 vCPU · 2 GB',
@@ -135,7 +131,6 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.terms.4.title': 'Hablás conmigo',
     'mant.terms.4.desc': 'Me escribís por WhatsApp o mail y te respondo yo. No hay mesa de ayuda ni tickets.',
 
-    'mant.faq.label': 'Preguntas',
     'mant.faq.title': 'Lo que suelen preguntarme del plan',
     'mant.faq.q1': '¿Qué pasa si el sitio crece y el servidor queda chico?',
     'mant.faq.a1': 'Lo veo antes que vos, porque está monitoreado. Te propongo pasar a un servidor más grande y te digo cuánto cambia la cuota. Nada se decide sin hablarlo.',
@@ -148,7 +143,6 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.faq.q5': '¿Cómo se paga?',
     'mant.faq.a5': 'Mes a mes, por adelantado. Según tu país te paso las opciones de pago.',
 
-    'mant.final.label': 'Arranquemos',
     'mant.final.title': '¿Tenés algo que mantener?',
     'mant.final.sub': 'Contame qué tenés y te digo en qué plan entra. Si no entra en ninguno, lo armamos a medida.',
   },
@@ -156,15 +150,12 @@ export const maintenance: Record<string, Record<string, string>> = {
   en: {
     'nav.plans': 'PLANS',
 
-    'mant.hero.label': 'Monthly plan',
     'mant.hero.title': 'You use the system. I keep it running.',
     'mant.hero.sub': 'Server, domain, backups, bug fixes and small changes, all in one monthly fee. Three plans depending on what you have and what you need.',
     'mant.hero.note': 'No lock-in. Switch plans or cancel whenever you want.',
 
     'mant.month': '/month',
     'mant.server': 'Server included',
-    'mant.included': 'What is included',
-    'mant.times': 'Response times',
     'mant.times.down': 'Site down',
     'mant.times.bug': 'Regular bug',
     'mant.times.tweak': 'Small change',
@@ -222,7 +213,6 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.choose.2': 'Your business depends on the system: sales, bookings, orders, users.',
     'mant.choose.3': 'On top of that you want to invest in ads and know what every dollar brings back.',
 
-    'mant.cmp.label': 'Comparison',
     'mant.cmp.title': 'The three plans, side by side',
     'mant.cmp.r1': 'Server',
     'mant.cmp.r1.b': '1 vCPU · 2 GB',
@@ -284,7 +274,6 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.terms.4.title': 'You talk to me',
     'mant.terms.4.desc': 'You message me on WhatsApp or by email and I answer. No help desk, no tickets.',
 
-    'mant.faq.label': 'Questions',
     'mant.faq.title': 'What people usually ask about the plan',
     'mant.faq.q1': 'What if the site grows and the server gets too small?',
     'mant.faq.a1': 'I see it before you do, because it is monitored. I suggest moving to a bigger server and tell you how much the fee changes. Nothing is decided without talking about it.',
@@ -297,7 +286,6 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.faq.q5': 'How do I pay?',
     'mant.faq.a5': 'Month to month, in advance. Depending on your country I send you the payment options.',
 
-    'mant.final.label': 'Let us start',
     'mant.final.title': 'Got something to maintain?',
     'mant.final.sub': 'Tell me what you have and I tell you which plan fits. If none does, we put one together.',
   },
@@ -305,15 +293,12 @@ export const maintenance: Record<string, Record<string, string>> = {
   pt: {
     'nav.plans': 'PLANOS',
 
-    'mant.hero.label': 'Plano mensal',
     'mant.hero.title': 'Você usa o sistema. Eu mantenho ele funcionando.',
     'mant.hero.sub': 'Servidor, domínio, backups, erros e ajustes, tudo em uma mensalidade. Três planos conforme o que você tem e o que precisa.',
     'mant.hero.note': 'Sem fidelidade. Você troca de plano ou cancela quando quiser.',
 
     'mant.month': '/mês',
     'mant.server': 'Servidor incluído',
-    'mant.included': 'O que inclui',
-    'mant.times': 'Tempos de resposta',
     'mant.times.down': 'Site fora do ar',
     'mant.times.bug': 'Erro comum',
     'mant.times.tweak': 'Ajuste',
@@ -371,7 +356,6 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.choose.2': 'Seu negócio depende do sistema: vendas, agendamentos, pedidos, usuários.',
     'mant.choose.3': 'Além disso quer investir em anúncios e saber o que cada real traz de volta.',
 
-    'mant.cmp.label': 'Comparativo',
     'mant.cmp.title': 'Os três planos, lado a lado',
     'mant.cmp.r1': 'Servidor',
     'mant.cmp.r1.b': '1 vCPU · 2 GB',
@@ -433,7 +417,6 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.terms.4.title': 'Você fala comigo',
     'mant.terms.4.desc': 'Você me escreve no WhatsApp ou por e-mail e eu respondo. Não tem central de ajuda nem tickets.',
 
-    'mant.faq.label': 'Perguntas',
     'mant.faq.title': 'O que costumam me perguntar sobre o plano',
     'mant.faq.q1': 'E se o site crescer e o servidor ficar pequeno?',
     'mant.faq.a1': 'Eu vejo antes de você, porque está monitorado. Proponho passar para um servidor maior e digo quanto muda a mensalidade. Nada se decide sem conversar.',
@@ -446,7 +429,6 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.faq.q5': 'Como se paga?',
     'mant.faq.a5': 'Mês a mês, adiantado. Conforme o seu país, passo as opções de pagamento.',
 
-    'mant.final.label': 'Vamos começar',
     'mant.final.title': 'Tem algo para manter?',
     'mant.final.sub': 'Me conta o que você tem e eu digo em qual plano entra. Se não entrar em nenhum, montamos um sob medida.',
   },
@@ -454,15 +436,12 @@ export const maintenance: Record<string, Record<string, string>> = {
   fr: {
     'nav.plans': 'FORFAITS',
 
-    'mant.hero.label': 'Forfait mensuel',
     'mant.hero.title': 'Tu utilises le système. Moi, je le garde en marche.',
     'mant.hero.sub': 'Serveur, nom de domaine, sauvegardes, bugs et petits ajustements, le tout dans une mensualité. Trois forfaits selon ce que tu as et ce dont tu as besoin.',
     'mant.hero.note': 'Sans engagement. Tu changes de forfait ou tu arrêtes quand tu veux.',
 
     'mant.month': '/mois',
     'mant.server': 'Serveur inclus',
-    'mant.included': 'Ce qui est inclus',
-    'mant.times': 'Délais de réponse',
     'mant.times.down': 'Site hors ligne',
     'mant.times.bug': 'Bug courant',
     'mant.times.tweak': 'Ajustement',
@@ -520,7 +499,6 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.choose.2': 'Ton activité dépend du système : ventes, rendez-vous, commandes, utilisateurs.',
     'mant.choose.3': 'En plus, tu veux investir en publicité et savoir ce que chaque euro te rapporte.',
 
-    'mant.cmp.label': 'Comparatif',
     'mant.cmp.title': 'Les trois forfaits, côte à côte',
     'mant.cmp.r1': 'Serveur',
     'mant.cmp.r1.b': '1 vCPU · 2 Go',
@@ -582,7 +560,6 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.terms.4.title': 'Tu parles avec moi',
     'mant.terms.4.desc': 'Tu m\'écris sur WhatsApp ou par mail et c\'est moi qui réponds. Pas de service client, pas de tickets.',
 
-    'mant.faq.label': 'Questions',
     'mant.faq.title': 'Ce qu\'on me demande souvent sur le forfait',
     'mant.faq.q1': 'Et si le site grandit et que le serveur devient trop petit ?',
     'mant.faq.a1': 'Je le vois avant toi, parce que c\'est surveillé. Je te propose de passer à un serveur plus grand et je te dis de combien la mensualité change. Rien ne se décide sans en parler.',
@@ -595,7 +572,6 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.faq.q5': 'Comment ça se paie ?',
     'mant.faq.a5': 'Mois par mois, d\'avance. Selon ton pays, je t\'envoie les options de paiement.',
 
-    'mant.final.label': 'On commence',
     'mant.final.title': 'Tu as quelque chose à maintenir ?',
     'mant.final.sub': 'Dis-moi ce que tu as et je te dis dans quel forfait ça rentre. Si ça ne rentre dans aucun, on en monte un sur mesure.',
   },
@@ -603,15 +579,12 @@ export const maintenance: Record<string, Record<string, string>> = {
   it: {
     'nav.plans': 'PIANI',
 
-    'mant.hero.label': 'Piano mensile',
     'mant.hero.title': 'Tu usi il sistema. Io lo tengo in funzione.',
     'mant.hero.sub': 'Server, dominio, backup, errori e piccole modifiche, tutto in una quota mensile. Tre piani in base a quello che hai e a quello che ti serve.',
     'mant.hero.note': 'Senza vincoli. Cambi piano o disdici quando vuoi.',
 
     'mant.month': '/mese',
     'mant.server': 'Server incluso',
-    'mant.included': 'Cosa include',
-    'mant.times': 'Tempi di risposta',
     'mant.times.down': 'Sito offline',
     'mant.times.bug': 'Errore comune',
     'mant.times.tweak': 'Modifica',
@@ -669,7 +642,6 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.choose.2': 'La tua attività dipende dal sistema: vendite, prenotazioni, ordini, utenti.',
     'mant.choose.3': 'In più vuoi investire in pubblicità e sapere cosa ti rende ogni euro.',
 
-    'mant.cmp.label': 'Confronto',
     'mant.cmp.title': 'I tre piani, fianco a fianco',
     'mant.cmp.r1': 'Server',
     'mant.cmp.r1.b': '1 vCPU · 2 GB',
@@ -731,7 +703,6 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.terms.4.title': 'Parli con me',
     'mant.terms.4.desc': 'Mi scrivi su WhatsApp o via mail e ti rispondo io. Niente help desk, niente ticket.',
 
-    'mant.faq.label': 'Domande',
     'mant.faq.title': 'Cosa mi chiedono di solito sul piano',
     'mant.faq.q1': 'E se il sito cresce e il server diventa piccolo?',
     'mant.faq.a1': 'Lo vedo prima di te, perché è monitorato. Ti propongo di passare a un server più grande e ti dico di quanto cambia la quota. Niente si decide senza parlarne.',
@@ -744,7 +715,6 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.faq.q5': 'Come si paga?',
     'mant.faq.a5': 'Mese per mese, in anticipo. In base al tuo paese ti mando le opzioni di pagamento.',
 
-    'mant.final.label': 'Iniziamo',
     'mant.final.title': 'Hai qualcosa da mantenere?',
     'mant.final.sub': 'Raccontami cosa hai e ti dico in quale piano rientra. Se non rientra in nessuno, ne costruiamo uno su misura.',
   },
@@ -752,15 +722,12 @@ export const maintenance: Record<string, Record<string, string>> = {
   de: {
     'nav.plans': 'WARTUNG',
 
-    'mant.hero.label': 'Monatlicher Plan',
     'mant.hero.title': 'Du nutzt das System. Ich halte es am Laufen.',
     'mant.hero.sub': 'Server, Domain, Backups, Fehler und kleine Anpassungen, alles in einer Monatsgebühr. Drei Pläne, je nachdem, was du hast und was du brauchst.',
     'mant.hero.note': 'Ohne Bindung. Du wechselst den Plan oder kündigst, wann du willst.',
 
     'mant.month': '/Monat',
     'mant.server': 'Server inklusive',
-    'mant.included': 'Was enthalten ist',
-    'mant.times': 'Reaktionszeiten',
     'mant.times.down': 'Seite offline',
     'mant.times.bug': 'Normaler Fehler',
     'mant.times.tweak': 'Anpassung',
@@ -818,7 +785,6 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.choose.2': 'Dein Geschäft hängt vom System ab: Verkäufe, Termine, Bestellungen, Nutzer.',
     'mant.choose.3': 'Du willst zusätzlich in Anzeigen investieren und wissen, was jeder Euro zurückbringt.',
 
-    'mant.cmp.label': 'Vergleich',
     'mant.cmp.title': 'Die drei Pläne im Vergleich',
     'mant.cmp.r1': 'Server',
     'mant.cmp.r1.b': '1 vCPU · 2 GB',
@@ -880,7 +846,6 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.terms.4.title': 'Du sprichst mit mir',
     'mant.terms.4.desc': 'Du schreibst mir per WhatsApp oder Mail und ich antworte selbst. Kein Helpdesk, keine Tickets.',
 
-    'mant.faq.label': 'Fragen',
     'mant.faq.title': 'Was man mich zum Plan meistens fragt',
     'mant.faq.q1': 'Was passiert, wenn die Seite wächst und der Server zu klein wird?',
     'mant.faq.a1': 'Ich sehe es vor dir, weil alles überwacht wird. Ich schlage dir einen größeren Server vor und sage dir, wie sich die Gebühr ändert. Nichts wird entschieden, ohne darüber zu sprechen.',
@@ -893,7 +858,6 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.faq.q5': 'Wie wird bezahlt?',
     'mant.faq.a5': 'Monatlich im Voraus. Je nach Land schicke ich dir die Zahlungsmöglichkeiten.',
 
-    'mant.final.label': 'Legen wir los',
     'mant.final.title': 'Hast du etwas, das gewartet werden soll?',
     'mant.final.sub': 'Erzähl mir, was du hast, und ich sage dir, in welchen Plan es passt. Passt es in keinen, bauen wir einen nach Maß.',
   },
@@ -901,15 +865,12 @@ export const maintenance: Record<string, Record<string, string>> = {
   ja: {
     'nav.plans': '保守',
 
-    'mant.hero.label': '月額プラン',
     'mant.hero.title': 'あなたはシステムを使う。私は動かし続ける。',
     'mant.hero.sub': 'サーバー、ドメイン、バックアップ、不具合の修正、小さな調整を、ひとつの月額にまとめました。お持ちのものと必要なものに合わせて3つのプランがあります。',
     'mant.hero.note': '契約期間の縛りはありません。プランの変更も解約もいつでもできます。',
 
     'mant.month': '/月',
     'mant.server': 'サーバー込み',
-    'mant.included': '含まれるもの',
-    'mant.times': '対応時間',
     'mant.times.down': 'サイト停止',
     'mant.times.bug': '通常の不具合',
     'mant.times.tweak': '調整',
@@ -967,7 +928,6 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.choose.2': 'ビジネスがシステムに依存している: 販売、予約、注文、ユーザー。',
     'mant.choose.3': 'さらに広告に投資して、1円ごとの成果を知りたい。',
 
-    'mant.cmp.label': '比較',
     'mant.cmp.title': '3つのプランを並べて',
     'mant.cmp.r1': 'サーバー',
     'mant.cmp.r1.b': '1 vCPU · 2 GB',
@@ -1029,7 +989,6 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.terms.4.title': '話す相手は私です',
     'mant.terms.4.desc': 'WhatsAppかメールで連絡をくれれば、私が直接返事をします。ヘルプデスクもチケットもありません。',
 
-    'mant.faq.label': '質問',
     'mant.faq.title': 'プランについてよく聞かれること',
     'mant.faq.q1': 'サイトが成長してサーバーが足りなくなったら?',
     'mant.faq.a1': '監視しているので、あなたより先に私が気づきます。より大きなサーバーへの移行を提案し、月額がどれくらい変わるかお伝えします。相談なしに決めることはありません。',
@@ -1042,7 +1001,6 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.faq.q5': '支払い方法は?',
     'mant.faq.a5': '毎月前払いです。お住まいの国に合わせて支払い方法をお知らせします。',
 
-    'mant.final.label': '始めましょう',
     'mant.final.title': '保守したいものはありますか',
     'mant.final.sub': 'お持ちのものを教えてください。どのプランに入るかお伝えします。どれにも入らなければ、合わせて組み立てます。',
   },
@@ -1050,15 +1008,12 @@ export const maintenance: Record<string, Record<string, string>> = {
   zh: {
     'nav.plans': '维护',
 
-    'mant.hero.label': '包月方案',
     'mant.hero.title': '你用系统，我负责让它一直跑。',
     'mant.hero.sub': '服务器、域名、备份、修错和小调整，都包在一笔月费里。根据你现有的东西和需求，分三个方案。',
     'mant.hero.note': '没有合约期。随时换方案或取消。',
 
     'mant.month': '/月',
     'mant.server': '含服务器',
-    'mant.included': '包含内容',
-    'mant.times': '响应时间',
     'mant.times.down': '网站宕机',
     'mant.times.bug': '一般错误',
     'mant.times.tweak': '调整',
@@ -1116,7 +1071,6 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.choose.2': '你的生意依赖这个系统：销售、预约、订单、用户。',
     'mant.choose.3': '你还想投广告，并且知道每一块钱带回了什么。',
 
-    'mant.cmp.label': '对比',
     'mant.cmp.title': '三个方案并排看',
     'mant.cmp.r1': '服务器',
     'mant.cmp.r1.b': '1 vCPU · 2 GB',
@@ -1178,7 +1132,6 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.terms.4.title': '直接和我沟通',
     'mant.terms.4.desc': '你通过 WhatsApp 或邮件找我，回复你的就是我本人。没有客服台，没有工单。',
 
-    'mant.faq.label': '常见问题',
     'mant.faq.title': '关于方案大家常问的',
     'mant.faq.q1': '网站长大了，服务器不够用怎么办？',
     'mant.faq.a1': '因为有监控，我会比你先看到。我会建议换更大的服务器，并告诉你月费变多少。没有商量过的事不会定。',
@@ -1191,7 +1144,6 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.faq.q5': '怎么付款？',
     'mant.faq.a5': '按月预付。根据你所在的国家，我会发给你付款方式。',
 
-    'mant.final.label': '开始吧',
     'mant.final.title': '有需要维护的东西吗？',
     'mant.final.sub': '告诉我你有什么，我告诉你进哪个方案。哪个都不合适的话，我们单独定制一个。',
   },
