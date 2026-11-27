@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback } from 'react'
 import { useParams } from 'next/navigation'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, type Variants } from 'framer-motion'
 import TransitionLink from '@/components/transition-link'
 import Navigation from '@/components/navigation'
 import DeviceMockup from '@/components/device-mockup'
@@ -122,13 +122,13 @@ export default function ProjectDetailPage() {
     return () => clearTimeout(timer)
   }, [])
 
-  const fadeUp = {
+  const fadeUp: Variants = {
     hidden: { opacity: 0, y: 40, filter: 'blur(6px)' },
     show: (delay = 0) => ({
       opacity: 1,
       y: 0,
       filter: 'blur(0px)',
-      transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1], delay },
+      transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] as const, delay },
     }),
   }
 
