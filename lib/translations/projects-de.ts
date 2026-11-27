@@ -1,6 +1,298 @@
 import type { ProjectI18n } from './types'
 
 export const de: Record<string, ProjectI18n> = {
+  'cotixa': {
+    "subtitle": "Marktplatz für Kfz-Ersatzteilangebote",
+    "categories": "Web App • SaaS • Marktplatz • Panel Admin • Next.js • NestJS",
+    "description": "Eine Plattform, auf der man als Käufer eine Ersatzteilanfrage veröffentlicht und zugelassene Händler aus der Umgebung Angebote pro Teil schicken. Der Käufer vergleicht, chattet und kauft ohne Provision direkt bei dem Händler, den er auswählt. Ich habe das gesamte Produkt entwickelt: animierte Landingpage mit GSAP und technischem SEO, Panels für Käufer, Händler und Administratoren, Echtzeit-Chat, Push-Benachrichtigungen, 18 Transaktions-E-Mails, Metriken und Moderation. Vom Prototyp bis zur Produktion in sechs Wochen.",
+    "features": [
+      {
+        "title": "Käufer",
+        "items": [
+          "Fahrzeuggarage mit Katalog der Marken, Modelle und Versionen des argentinischen Marktes",
+          "Anfragen mit mehreren Teilen, Fotos, OEM-Code und Ausschreibungsfrist von 6 bis 48 h",
+          "Angebotsvergleich nach Preis oder Reputation, mit Aufschlüsselung pro Teil",
+          "Chat mit dem Händler, Annahme und Bewertung erst nach einem bestätigten Verkauf"
+        ]
+      },
+      {
+        "title": "Händler",
+        "items": [
+          "Registrierung mit CUIT und manueller Freigabe durch das Team",
+          "Verkaufsgebiet nach Provinz oder Radius in km um den Standort",
+          "Angebot Teil für Teil mit Vorlagen und Vorschau",
+          "Statistiken über sechs Monate und öffentliche, indexierbare Seite mit Karte und Bewertungen"
+        ]
+      },
+      {
+        "title": "Administrator",
+        "items": [
+          "Metriken für 7, 30 und 90 Tage: Funnel, Median bis zum ersten Angebot, Angebot und Nachfrage pro Provinz",
+          "Verwaltung von Händlern, Käufern und Ausschreibungen mit auditiertem Verlauf",
+          "Moderation anonymer Meldungen mit Verwarnung, Sperrung oder Ausblenden",
+          "Editor für die E-Mail-Texte mit Variablen und Testversand"
+        ]
+      }
+    ],
+    "integrationUses": [
+      "Anmeldung mit Google, mit Token-Prüfung im Backend",
+      "Transaktions-E-Mails mit Fallback-Kette, falls ein Versandweg ausfällt",
+      "Browser-Benachrichtigungen ohne native App",
+      "Offizielle Ortschaften mit Koordinaten für das Gebiet nach Radius",
+      "Katalog der Marken, Modelle und Versionen des argentinischen Marktes",
+      "Karte auf der öffentlichen Seite jedes Händlers"
+    ],
+    "highlights": [
+      "Drei Rollen mit jeweils eigenem Panel: Käufer, Händler und Administrator",
+      "Matching von Anfragen mit Händlern in einer reinen, getesteten Funktion",
+      "Verlässliche Reputation: Bewertet werden kann nur ein von beiden Seiten bestätigter Kauf",
+      "Rund 100 REST-Endpunkte, 20 Modelle und 50 Bildschirme",
+      "Geplante Aufgaben, die Ausschreibungen beenden und Erinnerungen versenden",
+      "SEO mit Seiten pro Ersatzteiltyp, JSON-LD und dynamischer Sitemap"
+    ]
+  },
+  'mantify': {
+    "subtitle": "Industrielle Instandhaltung mit QR und einer App, die ohne Empfang funktioniert",
+    "categories": "SaaS • App Móvil • Web App • Panel Admin • Laravel • Flutter",
+    "description": "Eine mandantenfähige Plattform zur Verwaltung der Instandhaltung einer Anlage. Jede Maschine trägt ein QR-Etikett: Wer einen Defekt bemerkt, scannt es und meldet ihn mit Foto und Priorität, der Vorgesetzte macht daraus einen Arbeitsauftrag, und der Techniker führt ihn vom Handy aus, selbst im Untergeschoss ohne Netz. Jeder Schritt landet in einem unveränderlichen Protokoll. Ich habe das Web-Panel in Laravel, die API und die Flutter-App konzipiert und entwickelt und die App bei Google Play und TestFlight veröffentlicht.",
+    "features": [
+      {
+        "title": "Web-Panel",
+        "items": [
+          "Mandantenfähig, mit garantierter Isolation auf Modellebene",
+          "Standorte, Bereiche, Benutzer und vier Rollen mit Berechtigungen über Policies",
+          "Geräte mit technischem Datenblatt, Kritikalität, dauerhaftem QR und vollständigem Verlauf",
+          "Arbeitsaufträge mit Checkliste, Material, Stunden, Nachweisen und Freigabe per Unterschrift"
+        ]
+      },
+      {
+        "title": "Betrieb",
+        "items": [
+          "Präventive Pläne nach Kalender, die Aufträge automatisch erzeugen",
+          "Import von Hunderten Geräten per CSV, ganz oder gar nicht, mit Fehlern pro Zeile",
+          "QR-Etiketten im Format 60 × 40 mm, druckfertig",
+          "KPI-Dashboard für 30, 90 Tage und das letzte Jahr, mit Excel-Export"
+        ]
+      },
+      {
+        "title": "Mobile App",
+        "items": [
+          "QR-Scan, um Datenblatt und Verlauf des Geräts zu öffnen",
+          "Störungsmeldung mit Fotos, Video bis 45 s und Priorität",
+          "Aufträge Schritt für Schritt abarbeiten, mit Unterschrift und Abschluss",
+          "Voller Funktionsumfang ohne Empfang, mit idempotenter Synchronisationswarteschlange"
+        ]
+      }
+    ],
+    "integrationUses": [
+      "API-Tokens und Synchronisations-Endpunkt",
+      "Lokale Datenbank auf dem Handy für das Arbeiten ohne Verbindung",
+      "Lesen der QR-Etiketten in der App",
+      "iOS-Builds für TestFlight ohne Mac",
+      "Veröffentlichung der signierten Android-App"
+    ],
+    "highlights": [
+      "Echtes Offline: Bezeichner werden auf dem Handy erzeugt, der Server arbeitet idempotent",
+      "Das Protokoll jedes Auftrags kann weder bearbeitet noch gelöscht werden",
+      "Kurze QR-Codes in Base32 ohne mehrdeutige Zeichen",
+      "Einen Auftrag zurückzugeben heißt nicht, ihn abzulehnen: Er geht mit Begründung zurück in die Ausführung",
+      "Rund 400 automatisierte Tests, darunter die zur Isolation zwischen Unternehmen",
+      "Keine Werbung, keine Drittanbieter-Analytik und keine Standortberechtigung"
+    ]
+  },
+  'master-tools': {
+    "subtitle": "Website, Verwaltungsportal und Feld-App für Elektrotechnik",
+    "categories": "Web App • App Móvil • CMS • Panel Admin • Next.js • Flutter",
+    "description": "Die komplette digitale Plattform eines Elektrotechnik-Unternehmens an der kolumbianischen Karibikküste. Angefangen hat es als Firmenwebsite mit zwölf Leistungsbereichen und einem eigenen Chat-Assistenten, dann kam ein internes CRM-Portal, damit kein Angebot und kein Notfall verloren geht, und zuletzt eine Android-App, mit der die Techniker den Arbeitsauftrag vor Ort ausführen: ATS, Pre-Operacional, Nachweise und PDF. Alles teilt sich ein Backend in Next.js und PostgreSQL, betrieben auf dem Server des Kunden.",
+    "features": [
+      {
+        "title": "Website",
+        "items": [
+          "Neunzehn Seiten nach Markenhandbuch, zwölf Leistungen aus derselben Vorlage",
+          "Elektro-Notfälle mit Anruf, WhatsApp und Chat in einem Tipp",
+          "Abdeckungskarte von Kolumbien als SVG, erzeugt aus den DANE-Grenzen",
+          "Manta, ein skriptbasierter Chat-Assistent, der regionale Ausdrücke versteht"
+        ]
+      },
+      {
+        "title": "Verwaltungsportal",
+        "items": [
+          "Eingang für Angebote und Notfälle mit Zuständigem, Fristen und überfälligen Fällen",
+          "Sechs Rollen, Benachrichtigungsglocke und tägliche Erinnerung",
+          "Dashboard mit Chat-Funnel und Traffic aus Google Analytics 4",
+          "Eigene Authentifizierung mit scrypt, Sperre nach Fehlversuchen und Wiederherstellung per E-Mail"
+        ]
+      },
+      {
+        "title": "Feld-App",
+        "items": [
+          "Einsatzplanung als Tabelle, Kalender und Ansicht pro Techniker, mit Benachrichtigung aufs Handy",
+          "Verpflichtendes ATS mit Touch-Unterschrift: Eine kritische Antwort sperrt den Auftrag",
+          "Pre-Operacional für Werkzeuge und Fahrzeug mit Fotos",
+          "PDF wird auf dem Handy erzeugt, idempotente Synchronisation ohne Empfang"
+        ]
+      }
+    ],
+    "integrationUses": [
+      "Bearbeiten von Texten, Fotos und Referenzfällen mit Entwurfsvorschau",
+      "Sofortige Notfallbenachrichtigung und Weiterleitung des Einsatzes an den Techniker",
+      "Traffic und Conversions im Dashboard der Geschäftsleitung",
+      "Bestätigungs-E-Mails und interne Benachrichtigungen",
+      "Der WhatsApp-Link öffnet die App direkt"
+    ],
+    "highlights": [
+      "Ein einziges Backend für Website, Portal und App",
+      "Excel-Leser und -Schreiber, PDF, Chat und Authentifizierung mit eigenem Code gelöst",
+      "Ohne das CMS läuft die Website statisch mit Ersatzinhalten weiter",
+      "Sechzehn Referenzprojekte mit Fotos ohne Metadaten und ohne Namen Dritter",
+      "Keine monatlichen Drittkosten über Hosting und Messaging hinaus",
+      "Berücksichtigt prefers-reduced-motion bei allen Animationen"
+    ]
+  },
+  'educopias': {
+    "subtitle": "Bestellung von Schulkopien ohne Papier und ohne WhatsApp",
+    "categories": "Web App • SaaS • PWA • Panel Admin • Next.js • MongoDB",
+    "description": "Eine Plattform für mehrere Schulen, um Schulkopien und Hefte zu bestellen, zu bezahlen und zu verfolgen. Die Erziehungsberechtigten öffnen den Link oder QR-Code der Schule, sehen das Material der Klasse bereits angehakt, überweisen und laden den Beleg vom Handy hoch, ohne Konto. Das EduCopias-Team prüft die Zahlungen, arbeitet in einer tabellarischen Kontrollansicht und exportiert ein Excel, das sich direkt zum Drucken und Verteilen eignet. Von der Bedarfsanalyse bis zur Produktion in drei Wochen.",
+    "features": [
+      {
+        "title": "Öffentliches Portal",
+        "items": [
+          "Schulsuche und eigener Link pro Schule mit QR",
+          "Ein einziges Formular: vorangehaktes Material, optionale Spiralbindung und Live-Summe",
+          "Beleg-Upload per Foto oder PDF auf demselben Bildschirm",
+          "Nachverfolgung mit Code und geheimem Link, mit Statusverlauf als Zeitleiste"
+        ]
+      },
+      {
+        "title": "Administrationspanel",
+        "items": [
+          "Zahlungsprüfung mit dem Beleg neben der Bestellung und Erkennung von Duplikaten",
+          "Kontrolltabelle im Tabellenstil mit Gruppierung, Zwischensummen und Inline-Bearbeitung",
+          "Metrik-Board nach Tag, Status, Material und Schule",
+          "Excel mit Blättern pro Schüler, Klasse, Material und Lieferung"
+        ]
+      },
+      {
+        "title": "Im Hintergrund",
+        "items": [
+          "Monorepo mit Zod-Schemas, die sich Frontend und Backend teilen",
+          "Explizite Zustandsmaschine der Bestellung",
+          "Job-Warteschlange auf MongoDB mit Wiederholungen",
+          "Automatisches Löschen der Belege 15 Tage nach Abschluss der Bestellung"
+        ]
+      }
+    ],
+    "integrationUses": [
+      "Export mit mehreren Blättern, bereit für die Druckerei",
+      "Bestellcode, Tracking-Link und Benachrichtigungen ans Team",
+      "S3-kompatible Speicherung der Belege",
+      "Panel-Daten mit Cache und Inline-Aktualisierung"
+    ],
+    "highlights": [
+      "Bestellung ohne Konto und ohne Installation, als PWA installierbar",
+      "Jede Schule mit eigenem Link und eigenem Material, Daten voneinander isoliert",
+      "Sichere Inline-Bearbeitung, wenn mehrere Personen gleichzeitig arbeiten",
+      "256-Bit-Tracking-Tokens, nur als Hash gespeichert",
+      "Echte Prüfung des Dateityps anhand der Magic Bytes und Rate Limiting",
+      "Rund 100 Tests für die API und das gemeinsame Paket"
+    ]
+  },
+  'remarket': {
+    "subtitle": "Marktplatz gegen Lebensmittelverschwendung in Bolivien",
+    "categories": "App Móvil • Web App • Marktplatz • Panel Admin • Flutter • Laravel",
+    "description": "Ein Marktplatz, der überschüssige Lebensmittel rettet. Bäckereien, Cafés und Restaurants veröffentlichen zum Tagesende Überraschungspakete mit Rabatt, der Kunde sieht sie in der App als Liste und auf der Karte, reserviert und holt sie ab, indem er einen Code zeigt, den der Händler in seinem Panel prüft. Ich habe die mobile App in Flutter, die API in Laravel und die Web-Panels für Händler und Administration entwickelt und alles im App Store und bei Google Play veröffentlicht.",
+    "features": [
+      {
+        "title": "Kunden-App",
+        "items": [
+          "Angebote in der Nähe als Liste und auf der Karte, mit Geolokalisierung",
+          "Paketdetails, Reservierung und Abholcode",
+          "Profil, Bewertungen von 1 bis 5 Sternen und Favoriten",
+          "Händler mit oder ohne Lieferung nach Hause"
+        ]
+      },
+      {
+        "title": "Händler-Panel",
+        "items": [
+          "Dashboard mit Umsatz, Bestellungen und aktiven Paketen für 7, 14 und 30 Tage",
+          "Pakete mit Preis, Bestand und Abholfenster",
+          "Bestellungen mit Ablauf bestätigen, vorbereiten, versenden und übergeben",
+          "Selbstständige Registrierung mit E-Mail-Verifizierung"
+        ]
+      },
+      {
+        "title": "Administrationspanel",
+        "items": [
+          "Freigabe von Händlern und Provision pro Händler",
+          "Globale Statistiken, Wallets und Kategorien",
+          "Verwaltung von Paketen, Bestellungen, Benutzern und Bewertungen",
+          "Ein einziges Laravel-Deployment bedient die API und beide Panels"
+        ]
+      }
+    ],
+    "integrationUses": [
+      "Karte der Angebote in der Nähe",
+      "Standort des Kunden zur Sortierung der Angebote",
+      "Bearer-Tokens für die App",
+      "iOS-Builds und Veröffentlichung im App Store"
+    ],
+    "highlights": [
+      "Schutz vor Überverkauf: Die Reservierung bucht den Bestand in einer Transaktion mit Sperre ab",
+      "Ein Paket erscheint nur, wenn es aktiv, auf Lager, gültig und der Händler freigegeben ist",
+      "Sichere Abholung mit eindeutigem Code, den nur der Kunde sieht",
+      "Drei Produktseiten in einer einzigen Backend-Codebasis",
+      "Sitzung, Cache und Queues in der Datenbank, ausgelegt für Shared Hosting",
+      "Im App Store freigegeben und in Produktion auf remarketbo.com"
+    ]
+  },
+  'pm-asociados': {
+    "subtitle": "Conversion-Landingpage und Google-Ads-Kampagne für eine Arbeitsrechtskanzlei",
+    "categories": "Landingpage • Google Ads • Recht • HTML • GSAP",
+    "description": "Die Landingpage einer Kanzlei für Arbeitsrechtsberatung in Buenos Aires, gedacht für Menschen, die gerade ein Telegramm erhalten haben und per WhatsApp schreiben sollen. Das visuelle Konzept geht vom Papier aus: Der Hero ist ein Telegramm, das sich von selbst tippt und einen Stempel bekommt, die gesetzlichen Fristen werden beim Scrollen aufgestempelt, und das Formular ist ein Blatt Papier. Dazu habe ich die importfertige Google-Ads-Kampagne aufgebaut, mit 7 Anzeigengruppen, 102 Keywords und 151 ausschließenden Keywords.",
+    "features": [
+      {
+        "title": "Conversion",
+        "items": [
+          "Auswahl „Was ist passiert?“, die die WhatsApp-Nachricht personalisiert",
+          "Feste mobile Leiste mit direktem Zugang zu WhatsApp",
+          "Fristen-Abschnitt, der legitime Dringlichkeit erzeugt",
+          "Transparent erklärte, kostenpflichtige Erstberatung"
+        ]
+      },
+      {
+        "title": "Google-Ads-Kampagne",
+        "items": [
+          "Suchkampagne auf CABA ausgerichtet, mit 7 Gruppen nach Suchabsicht",
+          "Responsive Anzeigen mit geprüften Längen und Erweiterungen",
+          "151 ausschließende Keywords in 8 thematischen Listen und Gebotsplan in drei Phasen",
+          "Offline-Conversions, um auf echte Mandanten zu optimieren"
+        ]
+      },
+      {
+        "title": "Qualität",
+        "items": [
+          "Sichtbarer Fokus, aria-live, Kontrast AA und prefers-reduced-motion",
+          "Nichts bleibt verborgen, wenn JavaScript ausfällt",
+          "Alles Konfigurierbare liegt in einer einzigen Datei",
+          "Datenschutzerklärung nach Gesetz 25.326"
+        ]
+      }
+    ],
+    "integrationUses": [
+      "Conversions bei WhatsApp-Klick und abgeschicktem Formular",
+      "Telegramm, das sich tippt, Stempel und Prozesslinie",
+      "Vorbereitete Nachricht je nach gewählter Situation",
+      "Formularversand ohne eigenes Backend"
+    ],
+    "highlights": [
+      "Eigenes visuelles Konzept: Telegramm und Papierobjekte statt einer Vorlage",
+      "Landingpage und Anzeigen sagen dasselbe, ohne Widersprüche",
+      "Keine Erfolgsversprechen, keine erfundenen Kundenstimmen, kein „gratis“",
+      "Rund 1.400 Zeilen insgesamt, ohne Framework und ohne Bundler",
+      "Wiederverwendbare Basis für andere Kunden, indem man eine Datei ändert",
+      "Erste Version und Rebranding in vier Tagen"
+    ]
+  },
   'cap-medical': {
     subtitle: 'Mobile App für medizinische Leistungen und Operationen',
     categories: 'Mobile App • React Native • Multi-Modul',

@@ -15,6 +15,447 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 30,
+    slug: 'cotixa',
+    title: 'Cotixa',
+    subtitle: 'Marketplace de cotizaciones de repuestos para autos',
+    categories: 'Web App • SaaS • Marketplace • Panel Admin • Next.js • NestJS',
+    description:
+      'Es una plataforma donde quien necesita un repuesto publica un pedido y los comercios habilitados de su zona le mandan cotizaciones por pieza. El comprador compara, chatea y le compra directo al que elige, sin comisiones. Desarrollé el producto completo: landing animada con GSAP y SEO técnico, paneles para compradores, comercios y administradores, chat en tiempo real, notificaciones push, 18 emails transaccionales, métricas y moderación. Del prototipo a producción en seis semanas.',
+    image: '/works/cotixa/principal.webp',
+    images: [
+      '/works/cotixa/1.webp',
+      '/works/cotixa/2.webp',
+      '/works/cotixa/3.webp',
+      '/works/cotixa/4.webp',
+      '/works/cotixa/5.webp',
+      '/works/cotixa/6.webp',
+      '/works/cotixa/7.webp',
+    ],
+    features: [
+      {
+        title: 'Comprador',
+        items: [
+          'Garage de vehículos con catálogo de marcas, modelos y versiones del mercado argentino',
+          'Pedidos de varias piezas con fotos, código OEM y plazo de licitación de 6 a 48 h',
+          'Comparador de cotizaciones por precio o reputación, con desglose por pieza',
+          'Chat con el comercio, aceptación y reseña solo después de una venta confirmada',
+        ],
+      },
+      {
+        title: 'Comercio',
+        items: [
+          'Registro con CUIT y aprobación manual del equipo',
+          'Zona de venta por provincia o por radio en km desde el local',
+          'Cotización pieza por pieza con plantillas y vista previa',
+          'Estadísticas de seis meses y página pública indexable con mapa y reseñas',
+        ],
+      },
+      {
+        title: 'Administrador',
+        items: [
+          'Métricas a 7, 30 y 90 días: embudo, mediana hasta la primera cotización, oferta y demanda por provincia',
+          'Gestión de comercios, compradores y licitaciones con historial auditado',
+          'Moderación de denuncias anónimas con aviso, suspensión u ocultamiento',
+          'Editor de los textos de los emails con variables y envío de prueba',
+        ],
+      },
+    ],
+    integrations: [
+      { service: 'Google Identity', use: 'Entrar con Google, con verificación del token en el backend' },
+      { service: 'Brevo + Gmail API + SMTP', use: 'Emails transaccionales con cadena de respaldo si una vía falla' },
+      { service: 'Web Push (VAPID)', use: 'Notificaciones del navegador sin app nativa' },
+      { service: 'Georef (INDEC)', use: 'Localidades oficiales con coordenadas para la zona por radio' },
+      { service: 'ArgAutos', use: 'Catálogo de marcas, modelos y versiones del mercado argentino' },
+      { service: 'OpenStreetMap', use: 'Mapa en la página pública de cada comercio' },
+    ],
+    tech: [
+      {
+        label: 'Frontend',
+        items: ['Next.js 15', 'React 19', 'TypeScript', 'GSAP', 'Service Worker', 'Vercel'],
+      },
+      {
+        label: 'Backend',
+        items: ['NestJS 11', 'Prisma 6', 'PostgreSQL 17', 'JWT', 'Cron', 'sharp'],
+      },
+      {
+        label: 'Infraestructura y calidad',
+        items: ['Ubuntu VPS', 'Nginx', "Let's Encrypt", 'systemd', 'Jest', 'Supertest'],
+      },
+    ],
+    highlights: [
+      'Tres roles con su propio panel: comprador, comercio y administrador',
+      'Matching de pedidos con comercios en una función pura y testeada',
+      'Reputación confiable: solo se reseña una compra confirmada por las dos partes',
+      'Unos 100 endpoints REST, 20 modelos y 50 pantallas',
+      'Tareas programadas que vencen licitaciones y mandan recordatorios',
+      'SEO con páginas por tipo de repuesto, JSON-LD y sitemap dinámico',
+    ],
+  },
+  {
+    id: 31,
+    slug: 'mantify',
+    title: 'Mantify',
+    subtitle: 'Mantenimiento industrial con QR y app que funciona sin señal',
+    categories: 'SaaS • App Móvil • Web App • Panel Admin • Laravel • Flutter',
+    description:
+      'Es una plataforma multiempresa para gestionar el mantenimiento de una planta. Cada máquina lleva una etiqueta con QR: quien detecta una falla la escanea y la reporta con foto y prioridad, el supervisor la convierte en orden de trabajo y el técnico la ejecuta desde el teléfono aunque esté en un subsuelo sin cobertura. Cada paso queda en una bitácora inmutable. Diseñé y desarrollé el panel web en Laravel, la API y la app Flutter, y la publiqué en Google Play y TestFlight.',
+    image: '/works/mantify/principal.webp',
+    images: [
+      '/works/mantify/1.webp',
+      '/works/mantify/2.webp',
+      '/works/mantify/3.webp',
+      '/works/mantify/4.webp',
+      '/works/mantify/5.webp',
+      '/works/mantify/6.webp',
+      '/works/mantify/7.webp',
+    ],
+    features: [
+      {
+        title: 'Panel web',
+        items: [
+          'Multiempresa con aislamiento garantizado a nivel de modelo',
+          'Sedes, áreas, usuarios y cuatro roles con permisos por policies',
+          'Equipos con ficha técnica, criticidad, QR permanente e historial completo',
+          'Órdenes de trabajo con checklist, materiales, horas, evidencia y aprobación con firma',
+        ],
+      },
+      {
+        title: 'Operación',
+        items: [
+          'Planes preventivos por calendario que generan órdenes solos',
+          'Importación de cientos de equipos por CSV, todo o nada, con errores por fila',
+          'Etiquetas QR de 60 × 40 mm listas para imprimir',
+          'Dashboard de KPIs a 30, 90 días y último año, con exportación a Excel',
+        ],
+      },
+      {
+        title: 'App móvil',
+        items: [
+          'Escaneo del QR para abrir la ficha e historial del equipo',
+          'Reporte de fallas con fotos, video de hasta 45 s y prioridad',
+          'Ejecución de órdenes paso a paso con firma y cierre',
+          'Funcionamiento completo sin señal con cola de sincronización idempotente',
+        ],
+      },
+    ],
+    integrations: [
+      { service: 'Laravel Sanctum', use: 'Tokens de la API y endpoint de sincronización' },
+      { service: 'Drift (SQLite)', use: 'Base local en el teléfono para trabajar sin conexión' },
+      { service: 'mobile_scanner', use: 'Lectura de etiquetas QR desde la app' },
+      { service: 'Codemagic', use: 'Builds de iOS a TestFlight sin Mac' },
+      { service: 'Google Play', use: 'Publicación de la app Android firmada' },
+    ],
+    tech: [
+      {
+        label: 'Backend y panel',
+        items: ['Laravel 13', 'PHP 8.4', 'Blade', 'Tailwind CSS 4', 'MySQL', 'PHPUnit'],
+      },
+      {
+        label: 'App móvil',
+        items: ['Flutter 3', 'Dart', 'Riverpod', 'go_router', 'Dio', 'Drift'],
+      },
+    ],
+    highlights: [
+      'Offline de verdad: identificadores generados en el teléfono y servidor idempotente',
+      'La bitácora de cada orden no se edita ni se borra',
+      'Códigos QR cortos en Base32 sin caracteres ambiguos',
+      'Devolver una orden no es rechazarla: vuelve a ejecución con el motivo',
+      'Unos 400 tests automatizados, incluidos los de aislamiento entre empresas',
+      'Sin publicidad, sin analítica de terceros y sin permiso de ubicación',
+    ],
+  },
+  {
+    id: 32,
+    slug: 'master-tools',
+    title: 'Master Tools',
+    subtitle: 'Sitio web, portal de gestión y app de campo para ingeniería eléctrica',
+    categories: 'Web App • App Móvil • CMS • Panel Admin • Next.js • Flutter',
+    description:
+      'Es la plataforma digital completa de una empresa de ingeniería eléctrica del Caribe colombiano. Arrancó como un sitio comercial con doce líneas de servicio y un asistente de chat propio, siguió con un portal interno tipo CRM para no perder ninguna cotización ni emergencia, y terminó con una app Android para que los técnicos ejecuten la orden de trabajo en campo: ATS, pre-operacional, evidencias y PDF. Todo comparte un mismo backend en Next.js y PostgreSQL, desplegado en el servidor del cliente.',
+    image: '/works/master-tools/principal.webp',
+    images: [
+      '/works/master-tools/1.webp',
+      '/works/master-tools/2.webp',
+      '/works/master-tools/3.webp',
+      '/works/master-tools/4.webp',
+      '/works/master-tools/5.webp',
+      '/works/master-tools/6.webp',
+      '/works/master-tools/7.webp',
+    ],
+    features: [
+      {
+        title: 'Sitio web',
+        items: [
+          'Diecinueve páginas desde el manual de marca, con doce servicios desde una misma plantilla',
+          'Emergencias eléctricas con llamada, WhatsApp y chat en un toque',
+          'Mapa de cobertura de Colombia en SVG generado desde los límites del DANE',
+          'Manta, asistente de chat por guion que entiende expresiones regionales',
+        ],
+      },
+      {
+        title: 'Portal de gestión',
+        items: [
+          'Bandeja de cotizaciones y emergencias con responsable, plazos y vencidas',
+          'Seis roles, campana de avisos y recordatorio diario',
+          'Dashboard con embudo del chat y tráfico de Google Analytics 4',
+          'Autenticación propia con scrypt, bloqueo por intentos y recuperación por correo',
+        ],
+      },
+      {
+        title: 'App de campo',
+        items: [
+          'Programación en tabla, calendario y vista por técnico con aviso al celular',
+          'ATS obligatorio con firma táctil: una respuesta crítica bloquea la orden',
+          'Pre-operacional de herramientas y vehículo con fotos',
+          'PDF generado en el celular y sincronización idempotente sin señal',
+        ],
+      },
+    ],
+    integrations: [
+      { service: 'Sanity', use: 'Edición de textos, fotos y casos con vista previa de borradores' },
+      { service: 'WhatsApp Cloud API', use: 'Aviso inmediato de emergencias y envío del servicio al técnico' },
+      { service: 'Google Analytics 4', use: 'Tráfico y conversiones dentro del dashboard de gerencia' },
+      { service: 'SMTP Zoho', use: 'Correos de confirmación y avisos internos' },
+      { service: 'Android App Links', use: 'El enlace de WhatsApp abre la app directamente' },
+    ],
+    tech: [
+      {
+        label: 'Web y portal',
+        items: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'GSAP', 'PostgreSQL'],
+      },
+      {
+        label: 'App y despliegue',
+        items: ['Flutter', 'APK firmado', 'Ubuntu VPS', 'nginx', "Let's Encrypt", 'systemd'],
+      },
+    ],
+    highlights: [
+      'Un solo backend para el sitio, el portal y la app',
+      'Lector y escritor de Excel, PDF, chat y autenticación resueltos con código propio',
+      'Sin el CMS, el sitio sigue funcionando estático con contenido de respaldo',
+      'Dieciséis casos de éxito con fotos sin metadatos ni nombres de terceros',
+      'Sin costos mensuales de terceros más allá del hosting y la mensajería',
+      'Respeta prefers-reduced-motion en todas las animaciones',
+    ],
+  },
+  {
+    id: 33,
+    slug: 'educopias',
+    title: 'EduCopias',
+    subtitle: 'Pedidos de fotocopias escolares sin papeles ni WhatsApp',
+    categories: 'Web App • SaaS • PWA • Panel Admin • Next.js • MongoDB',
+    description:
+      'Es una plataforma multiescuela para pedir, pagar y seguir fotocopias y cuadernillos escolares. El responsable del alumno entra con el link o el QR de la escuela, ve el material del curso ya tildado, transfiere y sube el comprobante desde el celular, sin crear cuenta. El equipo de EduCopias revisa los pagos, trabaja sobre una tabla de control tipo planilla y exporta un Excel listo para imprimir y repartir. Del relevamiento a producción en tres semanas.',
+    image: '/works/educopias/principal.webp',
+    images: [
+      '/works/educopias/1.webp',
+      '/works/educopias/2.webp',
+      '/works/educopias/3.webp',
+      '/works/educopias/4.webp',
+      '/works/educopias/5.webp',
+      '/works/educopias/6.webp',
+    ],
+    features: [
+      {
+        title: 'Portal público',
+        items: [
+          'Buscador de escuelas y link propio por escuela con QR',
+          'Formulario único: material pretildado, anillado opcional y total en vivo',
+          'Subida del comprobante con foto o PDF en la misma pantalla',
+          'Seguimiento con código y link secreto, con línea de tiempo de estados',
+        ],
+      },
+      {
+        title: 'Panel de administración',
+        items: [
+          'Revisión de pagos con el comprobante al lado del pedido y detección de repetidos',
+          'Tabla de control tipo planilla con agrupación, subtotales y edición en línea',
+          'Tablero de métricas por día, estado, material y escuela',
+          'Excel con hojas por alumno, curso, material y entrega',
+        ],
+      },
+      {
+        title: 'Por detrás',
+        items: [
+          'Monorepo con schemas Zod compartidos entre front y back',
+          'Máquina de estados explícita del pedido',
+          'Cola de trabajos sobre MongoDB con reintentos',
+          'Borrado automático de comprobantes a los 15 días de cerrado el pedido',
+        ],
+      },
+    ],
+    integrations: [
+      { service: 'ExcelJS', use: 'Exportación con varias hojas lista para la imprenta' },
+      { service: 'Nodemailer', use: 'Código de pedido, link de seguimiento y avisos al equipo' },
+      { service: 'Cloudflare R2 / S3', use: 'Almacenamiento de comprobantes compatible con S3' },
+      { service: 'TanStack Query', use: 'Datos del panel con caché y actualización en línea' },
+    ],
+    tech: [
+      {
+        label: 'Frontend',
+        items: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'React Hook Form', 'Zod'],
+      },
+      {
+        label: 'Backend',
+        items: ['Node.js 22', 'Express 5', 'Mongoose 9', 'MongoDB', 'argon2', 'JWT'],
+      },
+      {
+        label: 'Calidad e infraestructura',
+        items: ['Vitest', 'Supertest', 'Ubuntu VPS', 'systemd', 'nginx', "Let's Encrypt"],
+      },
+    ],
+    highlights: [
+      'Pedido sin cuenta y sin instalar nada, instalable como PWA',
+      'Cada escuela con su link y su material, con datos aislados',
+      'Edición en línea segura cuando varias personas trabajan a la vez',
+      'Tokens de seguimiento de 256 bits guardados hasheados',
+      'Validación real del tipo de archivo por magic bytes y rate limiting',
+      'Unos 100 tests de API y del paquete compartido',
+    ],
+  },
+  {
+    id: 34,
+    slug: 'remarket',
+    title: 'REMarket',
+    subtitle: 'Marketplace anti desperdicio de comida en Bolivia',
+    categories: 'App Móvil • Web App • Marketplace • Panel Admin • Flutter • Laravel',
+    description:
+      'Es un marketplace que rescata comida excedente. Panaderías, cafés y restaurantes publican paquetes sorpresa con descuento al cierre del día, el cliente los ve en la app en lista y mapa, reserva y retira mostrando un código que el comercio valida en su panel. Desarrollé la app móvil en Flutter, la API en Laravel y los paneles web de comercio y administración, y la publiqué en App Store y Google Play.',
+    image: '/works/remarket/principal.webp',
+    images: [
+      '/works/remarket/1.webp',
+      '/works/remarket/2.webp',
+      '/works/remarket/3.webp',
+      '/works/remarket/4.webp',
+      '/works/remarket/5.webp',
+      '/works/remarket/6.webp',
+    ],
+    features: [
+      {
+        title: 'App cliente',
+        items: [
+          'Ofertas cercanas en lista y mapa con geolocalización',
+          'Detalle del paquete, reserva y código de retiro',
+          'Perfil, reseñas de 1 a 5 estrellas y favoritos',
+          'Comercios con o sin envío a domicilio',
+        ],
+      },
+      {
+        title: 'Panel de comercio',
+        items: [
+          'Dashboard con ingresos, pedidos y paquetes activos a 7, 14 y 30 días',
+          'Paquetes con precio, stock y franja de retiro',
+          'Pedidos con flujo confirmar, preparar, enviar y entregar',
+          'Registro autogestionado con verificación de correo',
+        ],
+      },
+      {
+        title: 'Panel administrativo',
+        items: [
+          'Aprobación de comercios y comisión por comercio',
+          'Estadísticas globales, billeteras y categorías',
+          'Gestión de paquetes, pedidos, usuarios y reseñas',
+          'Un solo deploy de Laravel sirve la API y los dos paneles',
+        ],
+      },
+    ],
+    integrations: [
+      { service: 'flutter_map + OpenStreetMap', use: 'Mapa de ofertas cercanas' },
+      { service: 'geolocator', use: 'Ubicación del cliente para ordenar las ofertas' },
+      { service: 'Laravel Sanctum', use: 'Tokens Bearer para la app' },
+      { service: 'Codemagic', use: 'Builds de iOS y publicación en App Store' },
+    ],
+    tech: [
+      {
+        label: 'App móvil',
+        items: ['Flutter', 'Dart', 'Provider', 'Material 3'],
+      },
+      {
+        label: 'Backend y paneles',
+        items: ['Laravel 13', 'PHP 8.3', 'Blade', 'Tailwind', 'MySQL', 'Hostinger'],
+      },
+    ],
+    highlights: [
+      'Anti sobreventa: la reserva descuenta stock en una transacción con bloqueo',
+      'Un paquete solo aparece si está activo, con stock, vigente y con comercio aprobado',
+      'Retiro seguro con código único que solo ve el cliente',
+      'Tres caras de producto en una sola base de código backend',
+      'Sesión, caché y colas en base de datos, pensado para hosting compartido',
+      'Aprobada en App Store y en producción en remarketbo.com',
+    ],
+  },
+  {
+    id: 35,
+    slug: 'pm-asociados',
+    title: 'PM & Asociados',
+    subtitle: 'Landing de conversión y campaña de Google Ads para un estudio laboral',
+    categories: 'Landing • Google Ads • Legal • HTML • GSAP',
+    description:
+      'Es la landing de un estudio de asesoramiento jurídico laboral de Buenos Aires, pensada para que la persona que acaba de recibir un telegrama escriba por WhatsApp. El concepto visual parte de los papeles: el hero es un telegrama que se tipea solo y recibe un sello, los plazos legales se estampan al hacer scroll y el formulario es una hoja. Además armé la campaña de Google Ads lista para importar, con 7 grupos de anuncios, 102 palabras clave y 151 negativas.',
+    image: '/works/pm-asociados/principal.webp',
+    images: [
+      '/works/pm-asociados/1.webp',
+      '/works/pm-asociados/2.webp',
+      '/works/pm-asociados/3.webp',
+      '/works/pm-asociados/4.webp',
+      '/works/pm-asociados/5.webp',
+      '/works/pm-asociados/6.webp',
+    ],
+    features: [
+      {
+        title: 'Conversión',
+        items: [
+          'Selector "¿Qué está pasando?" que personaliza el mensaje de WhatsApp',
+          'Barra móvil fija con acceso directo a WhatsApp',
+          'Sección de plazos que genera urgencia legítima',
+          'Primera consulta arancelada explicada con transparencia',
+        ],
+      },
+      {
+        title: 'Campaña de Google Ads',
+        items: [
+          'Campaña de Búsqueda segmentada a CABA con 7 grupos por intención',
+          'Anuncios adaptables con longitudes validadas y extensiones',
+          '151 negativas en 8 listas temáticas y plan de pujas en tres fases',
+          'Conversiones offline para optimizar por clientes reales',
+        ],
+      },
+      {
+        title: 'Calidad',
+        items: [
+          'Foco visible, aria-live, contraste AA y prefers-reduced-motion',
+          'Nada queda oculto si falla el JavaScript',
+          'Todo lo configurable vive en un solo archivo',
+          'Política de privacidad según la Ley 25.326',
+        ],
+      },
+    ],
+    integrations: [
+      { service: 'GA4 + Google Ads', use: 'Conversiones por clic en WhatsApp y formulario enviado' },
+      { service: 'GSAP + ScrollTrigger', use: 'Telegrama que se tipea, sellos y línea de proceso' },
+      { service: 'WhatsApp', use: 'Mensaje prearmado según la situación elegida' },
+      { service: 'Formspree / Web3Forms', use: 'Envío del formulario sin backend propio' },
+    ],
+    tech: [
+      {
+        label: 'Sitio',
+        items: ['HTML5', 'CSS3', 'JavaScript', 'GSAP 3', 'Libre Caslon', 'Archivo'],
+      },
+      {
+        label: 'Medición',
+        items: ['GA4', 'Google Ads Editor', 'gclid y UTM'],
+      },
+    ],
+    highlights: [
+      'Concepto visual propio: telegrama y objetos de papel en lugar de una plantilla',
+      'Landing y anuncios dicen lo mismo, sin incoherencias',
+      'Sin promesas de resultado, sin testimonios inventados, sin "gratis"',
+      'Unas 1.400 líneas en total, sin framework ni bundler',
+      'Base reutilizable para otros clientes cambiando un archivo',
+      'Primera versión y rebranding en cuatro días',
+    ],
+  },
+  {
     id: 1,
     slug: 'petnder',
     title: 'Petnder',
