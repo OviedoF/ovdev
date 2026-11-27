@@ -30,8 +30,8 @@ type Plan = {
 const PLANS: Plan[] = [
   { id: 'basic', price: 30, highlight: false, features: 7, specs: { cpu: '1 vCPU', ram: '2 GB DDR5', disk: '50 GB NVMe' } },
   { id: 'full', price: 50, highlight: true, features: 9, specs: { cpu: '2 vCPU', ram: '4 GB DDR5', disk: '100 GB NVMe' } },
-  { id: 'visibility', price: 80, highlight: false, features: 6, specs: { cpu: '2 vCPU', ram: '4 GB DDR5', disk: '100 GB NVMe' } },
-  { id: 'growth', price: 130, highlight: false, features: 7, specs: { cpu: '4 vCPU', ram: '8 GB DDR5', disk: '200 GB NVMe' } },
+  { id: 'visibility', price: 80, highlight: false, features: 6, specs: { cpu: '4 vCPU', ram: '8 GB DDR5', disk: '200 GB NVMe' } },
+  { id: 'growth', price: 130, highlight: false, features: 7, specs: { cpu: '8 vCPU', ram: '16 GB DDR5', disk: '450 GB NVMe' } },
 ]
 
 const COLS: { id: PlanId; k: 'b' | 'f' | 'v' | 'g' }[] = [
