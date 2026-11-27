@@ -29,8 +29,8 @@ type Plan = {
 
 const PLANS: Plan[] = [
   { id: 'basic', price: 30, highlight: false, features: 7, specs: { cpu: '1 vCPU', ram: '2 GB DDR5', disk: '50 GB NVMe' } },
-  { id: 'full', price: 50, highlight: true, features: 8, specs: { cpu: '2 vCPU', ram: '4 GB DDR5', disk: '100 GB NVMe' } },
-  { id: 'growth', price: 80, highlight: false, features: 7, specs: { cpu: '4 vCPU', ram: '8 GB DDR5', disk: '200 GB NVMe' } },
+  { id: 'full', price: 50, highlight: true, features: 9, specs: { cpu: '2 vCPU', ram: '4 GB DDR5', disk: '100 GB NVMe' } },
+  { id: 'growth', price: 80, highlight: false, features: 8, specs: { cpu: '4 vCPU', ram: '8 GB DDR5', disk: '200 GB NVMe' } },
 ]
 
 const COLS: { id: PlanId; k: 'b' | 'f' | 'g' }[] = [
@@ -39,7 +39,8 @@ const COLS: { id: PlanId; k: 'b' | 'f' | 'g' }[] = [
   { id: 'growth', k: 'g' },
 ]
 
-const COMPARE_ROWS = 12
+/** Orden de las filas de la comparativa (los números son las claves `mant.cmp.rN`). */
+const COMPARE_ROWS = [1, 2, 3, 13, 4, 15, 5, 6, 7, 14, 10, 8, 9, 16, 11, 12]
 
 /* ------------------------------------------------------------------ */
 /* Piezas                                                              */
@@ -265,7 +266,7 @@ export default function MaintenancePlans() {
                 </tr>
               </thead>
               <tbody>
-                {Array.from({ length: COMPARE_ROWS }, (_, i) => i + 1).map((r) => (
+                {COMPARE_ROWS.map((r) => (
                   <tr key={r} data-tr className="border-b border-t-border-light/60 opacity-0 invisible hover:bg-t-card/60 transition-colors">
                     <th scope="row" className="text-left py-4 pr-4 font-medium text-t-text">
                       <span className="flex items-baseline gap-4">
@@ -291,7 +292,7 @@ export default function MaintenancePlans() {
         <div className="max-w-[1200px] mx-auto">
           <SectionTitle text={t('mant.terms.title')} className="mb-10 md:mb-14" />
           <div>
-            {[1, 2, 3, 4].map((n) => (
+            {[1, 2, 3, 4, 5].map((n) => (
               <div key={n} data-row className="relative grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-3 py-8 md:py-10">
                 <span data-row-rule aria-hidden className="absolute inset-x-0 top-0 h-px bg-t-border-light/60 origin-left" />
                 <h3 data-body className="md:col-span-5 text-[clamp(1.5rem,3vw,2.4rem)] font-bold tracking-[-0.025em] leading-[1.05] text-t-text">{t(`mant.terms.${n}.title`)}</h3>
