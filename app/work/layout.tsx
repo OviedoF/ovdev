@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     description: 'Más de 30 proyectos en uso: sitios web, apps móviles, tiendas online, marketplaces y sistemas de gestión a medida para clientes de Argentina, Chile, Uruguay, Bolivia, Colombia y México.',
     path: '/work',
   }),
-  title: { default: 'Trabajos', template: '%s | OV Studio' },
+  title: { default: 'Portfolio de sitios web, apps y sistemas a medida', template: '%s | OV Studio' },
 }
 
 export default function WorkLayout({ children }: { children: React.ReactNode }) {
