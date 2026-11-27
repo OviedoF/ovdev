@@ -17,8 +17,8 @@ const _geistMono = Geist_Mono({ subsets: ["latin"] });
 // Serif itálica para remates editoriales (p. ej. "que vendan." en Qué hacemos)
 const serifDisplay = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif-display" });
 
-const HOME_TITLE = 'Desarrollador web y de apps freelance en Argentina'
-const DESCRIPTION = 'Federico Oviedo, desarrollador freelance en Rafaela, Santa Fe. Hago sitios web, apps móviles y sistemas a medida para negocios de Argentina y el exterior, con plan de mantenimiento mensual.'
+const HOME_TITLE = 'Desarrollador web y de apps freelance'
+const DESCRIPTION = 'Federico Oviedo, desarrollador freelance. Hago sitios web, apps móviles y sistemas a medida para negocios de cualquier parte del mundo, con plan de mantenimiento mensual.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -5,7 +5,7 @@ import NicheLanding from '@/components/landing/niche-landing'
 
 export const metadata: Metadata = pageMeta({
   title: 'Software de gestión para clínicas dentales y odontólogos',
-  description: 'Software a medida para consultorios y clínicas dentales en Argentina: turnos online, historia clínica, odontograma y factura electrónica AFIP en un solo sistema. Ya lo armé para Dental Digital.',
+  description: 'Software a medida para consultorios y clínicas dentales: turnos online, historia clínica, odontograma y factura electrónica AFIP en un solo sistema. Ya lo armé para Dental Digital.',
   path: '/odontologos',
 })
 
