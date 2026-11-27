@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import Navigation from '@/components/navigation'
 import Footer from '@/components/footer'
 import FAQItem from '@/components/FAQItem'
@@ -64,7 +64,7 @@ function Cell({ value, strong }: { value: string; strong?: boolean }) {
 }
 
 /** Un plan como columna: nombre, para quién, precio, servidor, qué incluye, tiempos y botón. Separado por reglas, sin caja. */
-function PlanColumn({ plan }: { plan: Plan }) {
+function PlanColumn({ plan, open, onToggle }: { plan: Plan; open: boolean; onToggle: () => void }) {
   const { t } = useTranslation()
   const name = t(`mant.plan.${plan.id}.name`)
   const wa = waLink(t('mant.wa').replace('{plan}', name))
@@ -94,14 +94,38 @@ function PlanColumn({ plan }: { plan: Plan }) {
         {t('mant.specs.unmetered')} · {t('mant.specs.dc')}
       </p>
 
-      <ul className="mt-6 pt-4 border-t border-t-border-light/60 space-y-2.5 flex-1">
-        {Array.from({ length: plan.features }, (_, i) => i + 1).map((n) => (
-          <li key={n} className="flex items-baseline gap-4 text-[15px] leading-relaxed text-t-text">
-            <span aria-hidden className="font-mono text-[11px] text-t-text-tertiary">&mdash;</span>
-            <span>{t(`mant.plan.${plan.id}.f${n}`)}</span>
-          </li>
-        ))}
-      </ul>
+      {/* Línea corta siempre visible; el detalle completo se despliega con "Más información". */}
+      <div className="mt-6 pt-4 border-t border-t-border-light/60 flex-1">
+        <ul id={`plan-${plan.id}-features`} className="space-y-2.5">
+          {Array.from({ length: plan.features }, (_, i) => i + 1).map((n) => (
+            <li key={n} className="flex items-baseline gap-4 text-[15px] leading-relaxed text-t-text">
+              <span aria-hidden className="font-mono text-[11px] text-t-text-tertiary">&mdash;</span>
+              <span className="min-w-0">
+                {t(`mant.plan.${plan.id}.s${n}`)}
+                <span
+                  className="grid transition-[grid-template-rows] duration-300 ease-out"
+                  style={{ gridTemplateRows: open ? '1fr' : '0fr' }}
+                  aria-hidden={!open}
+                >
+                  <span className="overflow-hidden">
+                    <span className="block pt-1 pb-1.5 text-[13px] leading-relaxed text-t-text-secondary">{t(`mant.plan.${plan.id}.f${n}`)}</span>
+                  </span>
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={open}
+          aria-controls={`plan-${plan.id}-features`}
+          className="mt-5 inline-flex items-baseline gap-2 text-sm text-t-text-secondary hover:text-t-accent transition-colors underline-offset-4 hover:underline"
+        >
+          <span aria-hidden className="font-mono text-[12px]">{open ? '−' : '+'}</span>
+          {t(open ? 'mant.less' : 'mant.more')}
+        </button>
+      </div>
 
       <dl className="mt-6 pt-4 border-t border-t-border-light/60 space-y-1.5">
         {times.map(([k, v]) => (
@@ -131,6 +155,14 @@ function PlanColumn({ plan }: { plan: Plan }) {
 export default function MaintenancePlans() {
   const { t } = useTranslation()
   const ref = useRef<HTMLElement>(null)
+  const [detailsOpen, setDetailsOpen] = useState(false)
+
+  /** Abre o cierra el detalle de los cuatro planes juntos, así las columnas quedan parejas. */
+  const toggleDetails = () => {
+    setDetailsOpen((o) => !o)
+    // La página cambia de alto: recalcular los disparadores de scroll cuando termina la transición.
+    window.setTimeout(() => ScrollTrigger.refresh(), 350)
+  }
 
   useGSAP(
     () => {
@@ -216,7 +248,7 @@ export default function MaintenancePlans() {
         <div className="max-w-[1200px] mx-auto">
           <div data-plan-grid className="grid grid-cols-1 lg:grid-cols-4 gap-y-12 lg:gap-y-0 lg:divide-x lg:divide-t-border-light/60">
             {PLANS.map((p) => (
-              <PlanColumn key={p.id} plan={p} />
+              <PlanColumn key={p.id} plan={p} open={detailsOpen} onToggle={toggleDetails} />
             ))}
           </div>
         </div>
