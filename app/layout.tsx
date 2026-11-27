@@ -8,7 +8,7 @@ import TransitionOverlay from '@/components/transition-overlay'
 import { I18nProvider } from '@/lib/i18n'
 import { ThemeProvider } from '@/lib/theme'
 import SmoothScroll from '@/components/smooth-scroll'
-import { SITE_URL, SITE_NAME, TAGLINE } from '@/lib/site'
+import { SITE_URL, SITE_NAME } from '@/lib/site'
 import { PERSON_NAME, OG_LOCALE, rootJsonLd } from '@/lib/seo'
 import JsonLd from '@/components/json-ld'
 
@@ -17,11 +17,12 @@ const _geistMono = Geist_Mono({ subsets: ["latin"] });
 // Serif itálica para remates editoriales (p. ej. "que vendan." en Qué hacemos)
 const serifDisplay = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif-display" });
 
-const DESCRIPTION = 'Hago sitios web, apps y sistemas a medida: diseño, programación y publicación. Con el plan mensual también me encargo de que sigan funcionando.'
+const HOME_TITLE = 'Desarrollador web y de apps freelance en Argentina'
+const DESCRIPTION = 'Federico Oviedo, desarrollador freelance en Rafaela, Santa Fe. Hago sitios web, apps móviles y sistemas a medida para negocios de Argentina y el exterior, con plan de mantenimiento mensual.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${SITE_NAME} | ${TAGLINE}`, template: `%s | ${SITE_NAME}` },
+  title: { default: `${HOME_TITLE} | ${SITE_NAME}`, template: `%s | ${SITE_NAME}` },
   description: DESCRIPTION,
   applicationName: SITE_NAME,
   authors: [{ name: PERSON_NAME, url: `${SITE_URL}/about` }],
@@ -32,10 +33,10 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     locale: OG_LOCALE,
     url: SITE_URL,
-    title: `${SITE_NAME} | ${TAGLINE}`,
+    title: `${HOME_TITLE} | ${SITE_NAME}`,
     description: DESCRIPTION,
   },
-  twitter: { card: 'summary_large_image', title: `${SITE_NAME} | ${TAGLINE}`, description: DESCRIPTION },
+  twitter: { card: 'summary_large_image', title: `${HOME_TITLE} | ${SITE_NAME}`, description: DESCRIPTION },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
   icons: {
     icon: [

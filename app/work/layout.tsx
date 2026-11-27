@@ -3,8 +3,8 @@ import { pageMeta } from '@/lib/seo'
 
 export const metadata: Metadata = {
   ...pageMeta({
-    title: 'Trabajos',
-    description: 'Sitios web, apps móviles, tiendas online y sistemas a medida que hoy están en uso. Proyectos entregados en Argentina, Chile, Uruguay y México.',
+    title: 'Portfolio de sitios web, apps y sistemas a medida',
+    description: 'Más de 30 proyectos en uso: sitios web, apps móviles, tiendas online, marketplaces y sistemas de gestión a medida para clientes de Argentina, Chile, Uruguay, Bolivia, Colombia y México.',
     path: '/work',
   }),
   title: { default: 'Trabajos', template: '%s | OV Studio' },

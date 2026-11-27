@@ -4,8 +4,8 @@ import { BarChart3, CalendarDays, FileSearch, FileSignature, FolderOpen, Wallet 
 import NicheLanding from '@/components/landing/niche-landing'
 
 export const metadata: Metadata = pageMeta({
-  title: 'Sistema de gestión para estudios jurídicos',
-  description: 'Expedientes, plazos, cobranzas, firma electrónica y documentos con OCR en un solo sistema, hecho a medida para tu estudio. Lo armé para Saucedo Abogados.',
+  title: 'Software de gestión para estudios jurídicos y abogados',
+  description: 'Software a medida para estudios de abogados: expedientes, plazos, cobranzas, firma electrónica y documentos con OCR en un solo sistema. Lo armé para Saucedo Abogados y lo adapto a tu estudio.',
   path: '/estudios-juridicos',
 })
 

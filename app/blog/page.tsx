@@ -5,8 +5,8 @@ import { getAllPosts } from '@/lib/blog'
 import { pageMeta, breadcrumbJsonLd } from '@/lib/seo'
 
 export const metadata: Metadata = pageMeta({
-  title: 'Notas',
-  description: 'Lo que aprendo haciendo webs, apps y sistemas para negocios. Escrito para quien va a contratar, no para programadores.',
+  title: 'Blog sobre sitios web, apps y sistemas para negocios',
+  description: 'Guías y respuestas para quien va a contratar un sitio web, una app o un sistema: costos, qué pedir, herramientas y cómo trabajar con un desarrollador. Escrito sin tecnicismos.',
   path: '/blog',
 })
 
