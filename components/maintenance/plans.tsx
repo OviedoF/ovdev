@@ -16,7 +16,7 @@ import { gsap, ScrollTrigger, useGSAP, EASE_OUT } from '@/lib/gsap'
 /* Datos                                                               */
 /* ------------------------------------------------------------------ */
 
-type PlanId = 'basic' | 'full' | 'growth'
+type PlanId = 'basic' | 'full' | 'visibility' | 'growth'
 
 type Plan = {
   id: PlanId
@@ -30,17 +30,19 @@ type Plan = {
 const PLANS: Plan[] = [
   { id: 'basic', price: 30, highlight: false, features: 7, specs: { cpu: '1 vCPU', ram: '2 GB DDR5', disk: '50 GB NVMe' } },
   { id: 'full', price: 50, highlight: true, features: 9, specs: { cpu: '2 vCPU', ram: '4 GB DDR5', disk: '100 GB NVMe' } },
-  { id: 'growth', price: 80, highlight: false, features: 8, specs: { cpu: '4 vCPU', ram: '8 GB DDR5', disk: '200 GB NVMe' } },
+  { id: 'visibility', price: 80, highlight: false, features: 6, specs: { cpu: '2 vCPU', ram: '4 GB DDR5', disk: '100 GB NVMe' } },
+  { id: 'growth', price: 130, highlight: false, features: 7, specs: { cpu: '4 vCPU', ram: '8 GB DDR5', disk: '200 GB NVMe' } },
 ]
 
-const COLS: { id: PlanId; k: 'b' | 'f' | 'g' }[] = [
+const COLS: { id: PlanId; k: 'b' | 'f' | 'v' | 'g' }[] = [
   { id: 'basic', k: 'b' },
   { id: 'full', k: 'f' },
+  { id: 'visibility', k: 'v' },
   { id: 'growth', k: 'g' },
 ]
 
 /** Orden de las filas de la comparativa (los números son las claves `mant.cmp.rN`). */
-const COMPARE_ROWS = [1, 2, 3, 13, 4, 15, 5, 6, 7, 14, 10, 8, 9, 16, 11, 12]
+const COMPARE_ROWS = [1, 2, 3, 13, 4, 15, 5, 6, 7, 14, 17, 10, 8, 9, 16, 11, 12]
 
 /* ------------------------------------------------------------------ */
 /* Piezas                                                              */
@@ -74,15 +76,15 @@ function PlanColumn({ plan }: { plan: Plan }) {
   ]
 
   return (
-    <article data-plan className="relative flex flex-col pt-7 pb-2 lg:px-7 first:lg:pl-0 last:lg:pr-0 opacity-0 will-change-transform">
+    <article data-plan className="relative flex flex-col pt-7 pb-2 lg:px-5 first:lg:pl-0 last:lg:pr-0 opacity-0 will-change-transform">
       <span aria-hidden className={`absolute inset-x-0 top-0 h-px ${plan.highlight ? 'bg-t-accent' : 'bg-t-border-light/60'}`} />
 
-      <h3 className={`text-[clamp(1.9rem,3vw,2.6rem)] font-bold tracking-[-0.03em] leading-[1.02] ${plan.highlight ? 'text-t-accent' : 'text-t-text'}`}>{name}</h3>
-      <p className="mt-3 text-[15px] md:text-base text-t-text-secondary leading-relaxed lg:min-h-[4.5em]">{t(`mant.plan.${plan.id}.for`)}</p>
+      <h3 className={`text-[clamp(1.8rem,2.6vw,2.3rem)] font-bold tracking-[-0.03em] leading-[1.02] ${plan.highlight ? 'text-t-accent' : 'text-t-text'}`}>{name}</h3>
+      <p className="mt-3 text-[15px] md:text-base text-t-text-secondary leading-relaxed lg:min-h-[6em]">{t(`mant.plan.${plan.id}.for`)}</p>
 
       <p className="mt-7 flex items-baseline gap-1.5">
         <span className="text-sm text-t-text-tertiary">USD</span>
-        <span className="text-[clamp(3rem,5.5vw,4.2rem)] font-black leading-none tracking-[-0.05em] tabular-nums text-t-text">{plan.price}</span>
+        <span className="text-[clamp(3rem,4.5vw,3.6rem)] font-black leading-none tracking-[-0.05em] tabular-nums text-t-text">{plan.price}</span>
         <span className="text-base text-t-text-tertiary">{t('mant.month')}</span>
       </p>
 
@@ -163,6 +165,7 @@ export default function MaintenancePlans() {
   const chooseRows: { plan: PlanId; n: number }[] = [
     { plan: 'basic', n: 1 },
     { plan: 'full', n: 2 },
+    { plan: 'visibility', n: 4 },
     { plan: 'growth', n: 3 },
   ]
 
@@ -211,7 +214,7 @@ export default function MaintenancePlans() {
       {/* ===================== PLANES ===================== */}
       <section className="px-6 md:px-12 lg:px-20 py-12 md:py-20">
         <div className="max-w-[1200px] mx-auto">
-          <div data-plan-grid className="grid grid-cols-1 lg:grid-cols-3 gap-y-12 lg:gap-y-0 lg:divide-x lg:divide-t-border-light/60">
+          <div data-plan-grid className="grid grid-cols-1 lg:grid-cols-4 gap-y-12 lg:gap-y-0 lg:divide-x lg:divide-t-border-light/60">
             {PLANS.map((p) => (
               <PlanColumn key={p.id} plan={p} />
             ))}
@@ -250,10 +253,10 @@ export default function MaintenancePlans() {
           <SectionTitle text={t('mant.cmp.title')} className="mb-10 md:mb-14 max-w-[20ch]" />
 
           <div className="overflow-x-auto -mx-6 px-6 md:mx-0 md:px-0 theme-scrollbar">
-            <table className="w-full min-w-[640px] text-sm border-collapse">
+            <table className="w-full min-w-[760px] text-sm border-collapse">
               <thead>
                 <tr className="border-b border-t-border">
-                  <th className="w-[34%]" />
+                  <th className="w-[28%]" />
                   {COLS.map(({ id }) => (
                     <th key={id} className="text-left py-4 px-4 align-bottom">
                       <span className={`block text-lg md:text-xl font-bold tracking-[-0.02em] ${id === 'full' ? 'text-t-accent' : 'text-t-text'}`}>{t(`mant.plan.${id}.name`)}</span>
