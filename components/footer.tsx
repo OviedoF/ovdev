@@ -40,6 +40,11 @@ export function Footer() {
     { label: t('home.outro.skill3').replace(/^\./, ''), href: '/mantenimiento' },
     { label: t('nav.contact'), href: '/contact' },
   ]
+  // Landings por rubro: sin un link interno, Google solo las encuentra por el sitemap
+  const niches = [
+    { label: t('footer.niche.dental'), href: '/odontologos' },
+    { label: t('footer.niche.legal'), href: '/estudios-juridicos' },
+  ]
   const contact = [
     { label: 'Email', href: `mailto:${EMAIL}`, external: false },
     { label: 'WhatsApp', href: waLink(t('contact.wa.prefill')), external: true },
@@ -67,6 +72,18 @@ export function Footer() {
                   <TransitionLink href={p.href} className="group flex items-baseline gap-4 py-2.5 text-[15px] md:text-base text-t-text hover:text-t-accent transition-colors">
                     <span aria-hidden className="font-mono text-[11px] text-t-text-tertiary transition-transform duration-300 group-hover:translate-x-1">&mdash;</span>
                     <span className="capitalize">{p.label.toLowerCase()}</span>
+                  </TransitionLink>
+                </li>
+              ))}
+            </ul>
+
+            <p className="text-xs uppercase tracking-widest text-t-text-tertiary mt-8 mb-3">{t('footer.niches')}</p>
+            <ul className="border-t border-t-border-light/60">
+              {niches.map((p) => (
+                <li key={p.href} className="border-b border-t-border-light/60">
+                  <TransitionLink href={p.href} className="group flex items-baseline gap-4 py-2.5 text-[15px] md:text-base text-t-text hover:text-t-accent transition-colors">
+                    <span aria-hidden className="font-mono text-[11px] text-t-text-tertiary transition-transform duration-300 group-hover:translate-x-1">&mdash;</span>
+                    <span>{p.label}</span>
                   </TransitionLink>
                 </li>
               ))}

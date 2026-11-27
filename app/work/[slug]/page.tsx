@@ -243,7 +243,7 @@ export default function ProjectDetailPage() {
             className="flex items-center gap-3 mb-8"
           >
             <span className="w-2 h-2 bg-t-accent rounded-full" />
-            <span className="text-sm tracking-wider">{t('project.about')}</span>
+            <h2 className="text-sm font-normal tracking-wider">{t('project.about')}</h2>
           </motion.div>
 
           <motion.p
@@ -269,7 +269,7 @@ export default function ProjectDetailPage() {
             className="flex items-center gap-3 mb-8"
           >
             <span className="w-2 h-2 bg-t-accent rounded-full" />
-            <span className="text-sm tracking-wider">{t('project.features')}</span>
+            <h2 className="text-sm font-normal tracking-wider">{t('project.features')}</h2>
           </motion.div>
 
           <motion.div
@@ -311,7 +311,7 @@ export default function ProjectDetailPage() {
             className="flex items-center gap-3 mb-8"
           >
             <span className="w-2 h-2 bg-t-accent rounded-full" />
-            <span className="text-sm tracking-wider">{t('project.tech')}</span>
+            <h2 className="text-sm font-normal tracking-wider">{t('project.tech')}</h2>
           </motion.div>
 
           <motion.div
@@ -352,7 +352,7 @@ export default function ProjectDetailPage() {
               className="flex items-center gap-3 mb-8"
             >
               <span className="w-2 h-2 bg-t-accent rounded-full" />
-              <span className="text-sm tracking-wider">{t('project.integrations')}</span>
+              <h2 className="text-sm font-normal tracking-wider">{t('project.integrations')}</h2>
             </motion.div>
 
             <motion.div
@@ -396,7 +396,7 @@ export default function ProjectDetailPage() {
             className="flex items-center gap-3 mb-8"
           >
             <span className="w-2 h-2 bg-t-accent rounded-full" />
-            <span className="text-sm tracking-wider">{t('project.highlights')}</span>
+            <h2 className="text-sm font-normal tracking-wider">{t('project.highlights')}</h2>
           </motion.div>
 
           <motion.div

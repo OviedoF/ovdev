@@ -108,6 +108,10 @@ export default function HomeHeroV2() {
       <div data-hero-inner className="relative w-full max-w-[1400px] mx-auto">
         {/* Titular */}
         <h1 className="font-black uppercase leading-[0.9] tracking-[-0.04em] text-[clamp(2.9rem,9.2vw,8.6rem)]">
+          {/* Antetítulo visible: le dice a Google (y a quien llega) qué es esto, sin tocar el titular */}
+          <span className="block mb-4 md:mb-5 font-mono font-normal normal-case tracking-[0.14em] leading-snug text-[11px] md:text-xs text-t-text-tertiary">
+            {t('home.v2.h1.eyebrow')}
+          </span>
           <div data-line className="overflow-hidden pb-[0.06em]">
             <span className="block">{t('home.v2.h1.a')}</span>
           </div>

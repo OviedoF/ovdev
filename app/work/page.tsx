@@ -52,7 +52,7 @@ function Tile({ project, muted }: { project: Project; muted: boolean }) {
     >
       <img
         src={project.image}
-        alt=""
+        alt={`${project.title}: ${project.subtitle}`}
         loading="lazy"
         decoding="async"
         className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.06]"
