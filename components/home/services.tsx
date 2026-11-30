@@ -362,7 +362,7 @@ export default function HomeServices() {
                     <span data-reveal className="block">
                       {t('home.svc.web.t1')}
                     </span>
-                  </span>
+                  </span>{' '}
                   <span className="block overflow-hidden">
                     <span data-reveal className="block">
                       {t('home.svc.web.t2')}
@@ -410,7 +410,7 @@ export default function HomeServices() {
           <div data-slide="mobile" className={`absolute inset-0 ${pad} pb-10 grid md:grid-cols-12 gap-8 lg:gap-12 items-center`}>
             <div className="md:col-span-6 md:order-2">
               <h2 className="font-bold leading-[1.02] tracking-[-0.035em] text-[clamp(2rem,3.3vw,4rem)] text-t-text">
-                {t('home.svc.mobile.t1')}
+                {t('home.svc.mobile.t1')}{' '}
                 <br />
                 {t('home.svc.mobile.t2')}
               </h2>
@@ -478,7 +478,7 @@ export default function HomeServices() {
           <div data-slide="seo" className={`absolute inset-0 ${pad} pb-10 grid md:grid-cols-12 gap-8 lg:gap-12 items-center`}>
             <div className="md:col-span-6">
               <h2 className="font-bold leading-[1.02] tracking-[-0.035em] text-[clamp(2rem,3.3vw,4rem)] text-t-text">
-                {t('home.svc.seo.t1')}
+                {t('home.svc.seo.t1')}{' '}
                 <br />
                 {t('home.svc.seo.t2')}
               </h2>
@@ -515,6 +515,7 @@ export default function HomeServices() {
                   </div>
                 ))}
               </div>
+              <p className="mt-3 text-center text-[11px] uppercase tracking-[0.18em] text-t-text-tertiary">{t('home.svc.seo.note')}</p>
             </div>
           </div>
 
@@ -522,7 +523,7 @@ export default function HomeServices() {
           <div data-slide="brand" className={`absolute inset-0 ${pad} pb-10 grid md:grid-cols-12 gap-8 lg:gap-12 items-center`}>
             <div className="md:col-span-6 md:order-2">
               <h2 className="font-bold leading-[1.02] tracking-[-0.035em] text-[clamp(2rem,3.3vw,4rem)] text-t-text">
-                {t('home.svc.brand.t1')}
+                {t('home.svc.brand.t1')}{' '}
                 <br />
                 {t('home.svc.brand.t2')}
               </h2>

@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params
   const post = getPost(slug)
   if (!post) return { title: 'Nota no encontrada', robots: { index: false } }
-  return pageMeta({ title: post.title, description: post.description, path: `/blog/${post.slug}`, type: 'article', publishedTime: post.date })
+  return pageMeta({ title: post.title, description: post.description, path: `/blog/${post.slug}`, type: 'article', publishedTime: post.date, image: `/blog/${post.slug}/opengraph-image` })
 }
 
 export default async function PostPage({ params }: { params: Promise<Params> }) {

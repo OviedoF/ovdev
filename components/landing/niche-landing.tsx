@@ -12,6 +12,8 @@ import { RevealWords, RevealBlock } from '@/components/home/reveal'
 import { useTranslation } from '@/lib/i18n'
 import { waLink } from '@/lib/site'
 import { gsap, useGSAP, EASE_OUT } from '@/lib/gsap'
+import JsonLd from '@/components/json-ld'
+import { faqJsonLd } from '@/lib/seo'
 
 /**
  * Landing por nicho (odontólogos, estudios jurídicos, ...).
@@ -148,6 +150,8 @@ export default function NicheLanding({ ns, caseSlug, images, quoteKey, featureIc
           <h2 className="text-[clamp(1.9rem,4vw,3.2rem)] font-bold leading-[1.05] tracking-[-0.025em] text-t-text max-w-[720px]">
             <RevealWords text={k('feat.title')} />
           </h2>
+          {/* Definición en una frase ("X es…"): la que eligen Google y las IA para las búsquedas "qué es" */}
+          <p className="mt-5 text-base md:text-lg text-t-text-secondary leading-relaxed max-w-[62ch]">{k('feat.def')}</p>
           <ul data-stagger className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
             {feats.map((n, i) => (
               <li key={n} data-item className="opacity-0 invisible">
@@ -255,6 +259,7 @@ export default function NicheLanding({ ns, caseSlug, images, quoteKey, featureIc
             {faqs.map((n) => (
               <FAQItem key={n} question={k(`q${n}`)} answer={k(`a${n}`)} isOpen={n === 1} />
             ))}
+            <JsonLd data={faqJsonLd(faqs.map((n) => ({ q: k(`q${n}`), a: k(`a${n}`) })))} />
           </RevealBlock>
         </div>
       </section>

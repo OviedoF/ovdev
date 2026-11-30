@@ -23,6 +23,8 @@ Una cuenta de Google. Si tu negocio ya usa Gmail o Google Workspace, usá esa, n
 
 Si el sitio todavía no existe, podés crear la propiedad igual con el dominio que vas a usar. No pasa nada si los datos empiezan a llegar más adelante.
 
+Si preferís seguir la guía oficial, está en la ayuda de Google: [Configurar Analytics para un sitio web o una app](https://support.google.com/analytics/answer/9304153?hl=es).
+
 ## Qué necesita el desarrollador
 
 Hay dos formas, y depende de cuánto quieras que haga.

@@ -10,6 +10,8 @@ import { ContactButton } from '@/components/contact-fab'
 import { RevealWords, RevealBlock } from '@/components/home/reveal'
 import { useTranslation } from '@/lib/i18n'
 import { gsap, ScrollTrigger, useGSAP, EASE_OUT } from '@/lib/gsap'
+import JsonLd from '@/components/json-ld'
+import { faqJsonLd } from '@/lib/seo'
 
 /* ------------------------------------------------------------------ */
 /* Piezas                                                              */
@@ -223,6 +225,8 @@ export default function AboutPage() {
             {[1, 2, 3, 4, 5, 6].map((n) => (
               <FAQItem key={n} question={t(`aboutPage.faq.q${n}`)} answer={t(`aboutPage.faq.a${n}`)} isOpen={n === 1} />
             ))}
+            {/* Las preguntas de la home son un subconjunto de estas: el FAQPage va solo acá */}
+            <JsonLd data={faqJsonLd([1, 2, 3, 4, 5, 6].map((n) => ({ q: t(`aboutPage.faq.q${n}`), a: t(`aboutPage.faq.a${n}`) })))} />
           </RevealBlock>
         </div>
       </section>

@@ -4,6 +4,8 @@ import { SITE_URL, SITE_NAME, EMAIL, WHATSAPP } from '@/lib/site'
 /** Datos públicos que se repiten en metadatos y datos estructurados. */
 export const PERSON_NAME = 'Federico Oviedo'
 export const WORKANA_URL = 'https://www.workana.com/freelancer/d5784bf7cfedad314d2ca39fe1f24fa7'
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/fededev/'
+export const GITHUB_URL = 'https://github.com/OviedoF'
 export const CITY = 'Rafaela'
 export const REGION = 'Santa Fe'
 export const COUNTRY = 'AR'
@@ -15,7 +17,7 @@ type PageMetaInput = {
   /** Ruta absoluta dentro del sitio, p. ej. "/about" */
   path: string
   type?: 'website' | 'article'
-  /** Imagen de Open Graph. Si no se pasa, Next usa la de la raíz o la de la carpeta de la ruta. */
+  /** Imagen de Open Graph. Si no se pasa, va la general del sitio (una opengraph-image en la carpeta de la ruta la pisa igual). */
   image?: string
   publishedTime?: string
   /** true para no indexar (p. ej. una página de error) */
@@ -26,10 +28,18 @@ type PageMetaInput = {
  * Metadatos completos de una página: título, descripción, canónica, Open Graph y Twitter,
  * todos coherentes entre sí. Úsalo en vez de armar el objeto a mano en cada layout.
  */
+/** Google muestra unos 60 caracteres del título: si la marca no entra, se deja el título solo. */
+const TITLE_MAX = 60
+
+/** Imagen por defecto para compartir (la de app/opengraph-image.tsx). Next no la hereda sola a las páginas con openGraph propio. */
+const DEFAULT_OG_IMAGE = `${SITE_URL}/opengraph-image`
+
 export function pageMeta({ title, description, path, type = 'website', image, publishedTime, noindex }: PageMetaInput): Metadata {
   const url = `${SITE_URL}${path}`
+  const fullTitle = `${title} | ${SITE_NAME}`
+  const ogImage = image ?? DEFAULT_OG_IMAGE
   return {
-    title,
+    title: fullTitle.length <= TITLE_MAX ? title : { absolute: title },
     description,
     alternates: { canonical: path },
     openGraph: {
@@ -39,14 +49,14 @@ export function pageMeta({ title, description, path, type = 'website', image, pu
       siteName: SITE_NAME,
       locale: OG_LOCALE,
       type,
-      ...(image ? { images: [{ url: image }] } : {}),
+      images: [{ url: ogImage }],
       ...(type === 'article' && publishedTime ? { publishedTime, authors: [PERSON_NAME] } : {}),
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      ...(image ? { images: [image] } : {}),
+      images: [ogImage],
     },
     ...(noindex ? { robots: { index: false, follow: false } } : {}),
   }
@@ -71,7 +81,8 @@ export function personJsonLd(): JsonLd {
     url: `${SITE_URL}/about`,
     jobTitle: 'Desarrollador web y móvil',
     email: `mailto:${EMAIL}`,
-    sameAs: [WORKANA_URL],
+    // Perfiles que confirman la identidad: ayudan a Google y a las IA a reconocer a la persona
+    sameAs: [LINKEDIN_URL, GITHUB_URL, WORKANA_URL],
     worksFor: { '@id': orgId },
     address: { '@type': 'PostalAddress', addressLocality: CITY, addressRegion: REGION, addressCountry: COUNTRY },
   }
@@ -90,7 +101,8 @@ export function businessJsonLd(): JsonLd {
     telephone: `+${WHATSAPP}`,
     founder: { '@id': personId },
     address: { '@type': 'PostalAddress', addressLocality: CITY, addressRegion: REGION, addressCountry: COUNTRY },
-    areaServed: ['AR', 'CL', 'UY', 'MX'],
+    // Países donde hay clientes (ver los casos en lib/projects.ts)
+    areaServed: ['AR', 'CL', 'UY', 'MX', 'BO', 'CO', 'ES', 'SV'],
     priceRange: '$$',
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -154,5 +166,25 @@ export function faqJsonLd(items: { q: string; a: string }[]): JsonLd {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: items.map((it) => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a } })),
+  }
+}
+
+/** Un caso del portfolio: qué se hizo, para qué y con qué, atribuido a la persona y al estudio. */
+export function projectJsonLd(p: { slug: string; title: string; subtitle: string; description: string; image: string; categories: string; tech: { items: string[] }[] }): JsonLd {
+  const url = `${SITE_URL}/work/${p.slug}`
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    '@id': `${url}#work`,
+    name: p.title,
+    headline: `${p.title}: ${p.subtitle}`,
+    description: p.description,
+    url,
+    ...(p.image ? { image: `${SITE_URL}${p.image}` } : {}),
+    genre: p.categories.split('•').map((c) => c.trim()).filter(Boolean),
+    keywords: p.tech.flatMap((t) => t.items).join(', '),
+    inLanguage: 'es',
+    creator: { '@id': personId },
+    publisher: { '@id': orgId },
   }
 }

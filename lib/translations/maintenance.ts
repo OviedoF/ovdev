@@ -10,6 +10,7 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.hero.title': 'Vos usás el sistema. Yo lo mantengo andando.',
     'mant.hero.sub': 'Servidor, dominio, copias de seguridad, errores y ajustes, todo en una cuota mensual. Cuatro planes según lo que tengas y lo que necesites.',
     'mant.hero.note': 'Sin permanencia. Cambiás de plan o lo das de baja cuando quieras.',
+    'mant.def': 'Un plan de mantenimiento web es un servicio mensual en el que alguien se ocupa de que tu sitio, app o sistema siga funcionando: el servidor, el dominio, las copias de seguridad, las actualizaciones y la corrección de errores.',
 
     'mant.month': '/mes',
     'mant.server': 'Servidor incluido',
@@ -237,6 +238,7 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.hero.title': 'You use the system. I keep it running.',
     'mant.hero.sub': 'Server, domain, backups, bug fixes and small changes, all in one monthly fee. Four plans depending on what you have and what you need.',
     'mant.hero.note': 'No lock-in. Switch plans or cancel whenever you want.',
+    'mant.def': 'A website maintenance plan is a monthly service where someone makes sure your site, app or system keeps working: the server, the domain, backups, updates and bug fixes.',
 
     'mant.month': '/month',
     'mant.server': 'Server included',
@@ -464,6 +466,7 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.hero.title': 'Você usa o sistema. Eu mantenho ele funcionando.',
     'mant.hero.sub': 'Servidor, domínio, backups, erros e ajustes, tudo em uma mensalidade. Quatro planos conforme o que você tem e o que precisa.',
     'mant.hero.note': 'Sem fidelidade. Você troca de plano ou cancela quando quiser.',
+    'mant.def': 'Um plano de manutenção de site é um serviço mensal em que alguém cuida para que o seu site, app ou sistema continue funcionando: o servidor, o domínio, os backups, as atualizações e a correção de erros.',
 
     'mant.month': '/mês',
     'mant.server': 'Servidor incluído',
@@ -691,6 +694,7 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.hero.title': 'Tu utilises le système. Moi, je le garde en marche.',
     'mant.hero.sub': 'Serveur, nom de domaine, sauvegardes, bugs et petits ajustements, le tout dans une mensualité. Quatre forfaits selon ce que tu as et ce dont tu as besoin.',
     'mant.hero.note': 'Sans engagement. Tu changes de forfait ou tu arrêtes quand tu veux.',
+    'mant.def': 'Un forfait de maintenance web est un service mensuel où quelqu\'un s\'assure que ton site, ton app ou ton système continue de fonctionner : le serveur, le nom de domaine, les sauvegardes, les mises à jour et la correction des bugs.',
 
     'mant.month': '/mois',
     'mant.server': 'Serveur inclus',
@@ -918,6 +922,7 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.hero.title': 'Tu usi il sistema. Io lo tengo in funzione.',
     'mant.hero.sub': 'Server, dominio, backup, errori e piccole modifiche, tutto in una quota mensile. Quattro piani in base a quello che hai e a quello che ti serve.',
     'mant.hero.note': 'Senza vincoli. Cambi piano o disdici quando vuoi.',
+    'mant.def': 'Un piano di manutenzione web è un servizio mensile in cui qualcuno si occupa che il tuo sito, la tua app o il tuo sistema continui a funzionare: il server, il dominio, i backup, gli aggiornamenti e la correzione degli errori.',
 
     'mant.month': '/mese',
     'mant.server': 'Server incluso',
@@ -1145,6 +1150,7 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.hero.title': 'Du nutzt das System. Ich halte es am Laufen.',
     'mant.hero.sub': 'Server, Domain, Backups, Fehler und kleine Anpassungen, alles in einer Monatsgebühr. Vier Pläne, je nachdem, was du hast und was du brauchst.',
     'mant.hero.note': 'Ohne Bindung. Du wechselst den Plan oder kündigst, wann du willst.',
+    'mant.def': 'Ein Wartungsplan für Websites ist ein monatlicher Service, bei dem sich jemand darum kümmert, dass deine Website, App oder dein System weiter funktioniert: Server, Domain, Backups, Updates und Fehlerbehebung.',
 
     'mant.month': '/Monat',
     'mant.server': 'Server inklusive',
@@ -1372,6 +1378,7 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.hero.title': 'あなたはシステムを使う。私は動かし続ける。',
     'mant.hero.sub': 'サーバー、ドメイン、バックアップ、不具合の修正、小さな調整を、ひとつの月額にまとめました。お持ちのものと必要なものに合わせて4つのプランがあります。',
     'mant.hero.note': '契約期間の縛りはありません。プランの変更も解約もいつでもできます。',
+    'mant.def': 'ウェブ保守プランとは、サイト・アプリ・システムが動き続けるように、サーバー、ドメイン、バックアップ、アップデート、不具合の修正をまとめて引き受ける月額サービスです。',
 
     'mant.month': '/月',
     'mant.server': 'サーバー込み',
@@ -1599,6 +1606,7 @@ export const maintenance: Record<string, Record<string, string>> = {
     'mant.hero.title': '你用系统，我负责让它一直跑。',
     'mant.hero.sub': '服务器、域名、备份、修错和小调整，都包在一笔月费里。根据你现有的东西和需求，分四个方案。',
     'mant.hero.note': '没有合约期。随时换方案或取消。',
+    'mant.def': '网站维护方案是一项按月收费的服务：由专人负责让你的网站、应用或系统持续正常运行，包括服务器、域名、备份、更新和错误修复。',
 
     'mant.month': '/月',
     'mant.server': '含服务器',

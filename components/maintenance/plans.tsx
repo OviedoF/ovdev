@@ -11,6 +11,8 @@ import { RevealWords, RevealBlock } from '@/components/home/reveal'
 import { useTranslation } from '@/lib/i18n'
 import { waLink } from '@/lib/site'
 import { gsap, ScrollTrigger, useGSAP, EASE_OUT } from '@/lib/gsap'
+import JsonLd from '@/components/json-ld'
+import { faqJsonLd } from '@/lib/seo'
 
 /* ------------------------------------------------------------------ */
 /* Datos                                                               */
@@ -260,7 +262,9 @@ export default function MaintenancePlans() {
           <div className="md:col-span-5 md:sticky md:top-28 md:self-start">
             <SectionTitle text={t('mant.choose.title')} />
             <RevealBlock>
-              <p className="mt-5 text-base md:text-lg text-t-text-secondary leading-relaxed max-w-[40ch]">{t('mant.choose.sub')}</p>
+              {/* Definición en una frase ("X es…"): la que eligen Google y las IA para las búsquedas "qué es" */}
+              <p className="mt-5 text-base md:text-lg text-t-text-secondary leading-relaxed max-w-[40ch]">{t('mant.def')}</p>
+              <p className="mt-4 text-base md:text-lg text-t-text-secondary leading-relaxed max-w-[40ch]">{t('mant.choose.sub')}</p>
             </RevealBlock>
           </div>
           <div className="md:col-span-7 md:col-start-6">
@@ -349,6 +353,7 @@ export default function MaintenancePlans() {
             {[1, 2, 3, 4, 5].map((n) => (
               <FAQItem key={n} question={t(`mant.faq.q${n}`)} answer={t(`mant.faq.a${n}`)} isOpen={n === 1} />
             ))}
+            <JsonLd data={faqJsonLd([1, 2, 3, 4, 5].map((n) => ({ q: t(`mant.faq.q${n}`), a: t(`mant.faq.a${n}`) })))} />
           </RevealBlock>
         </div>
       </section>

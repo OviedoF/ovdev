@@ -111,10 +111,10 @@ export default function HomeHeroV2() {
           {/* Antetítulo visible: le dice a Google (y a quien llega) qué es esto, sin tocar el titular */}
           <span className="block mb-4 md:mb-5 font-mono font-normal normal-case tracking-[0.14em] leading-snug text-[11px] md:text-xs text-t-text-tertiary">
             {t('home.v2.h1.eyebrow')}
-          </span>
+          </span>{' '}
           <div data-line className="overflow-hidden pb-[0.06em]">
             <span className="block">{t('home.v2.h1.a')}</span>
-          </div>
+          </div>{' '}
           <div data-line className="overflow-hidden pb-[0.08em]">
             <span className="block">
               <span className="text-t-text-tertiary/60">{t('home.v2.h1.b')} </span>

@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, type ReactNode } from 'react'
+import { Fragment, useRef, type ReactNode } from 'react'
 import { gsap, useGSAP, EASE_OUT } from '@/lib/gsap'
 
 /**
@@ -53,12 +53,17 @@ export function RevealWords({
   const Comp = Tag as any
   return (
     <Comp ref={ref} className={className}>
-      {text.split(' ').map((w, i) => (
-        <span key={i} className="inline-block overflow-hidden align-bottom pb-[0.08em] -mb-[0.08em] mr-[0.28em] last:mr-0">
-          <span data-word className={`inline-block origin-bottom-left will-change-transform ${wordClassName ?? ''}`}>
-            {w}
+      {/* Espacio real entre palabras (no margen CSS): sin él, el HTML dice "Voslaidea" y así lo leen
+          Google y los buscadores con IA. */}
+      {text.split(' ').map((w, i, all) => (
+        <Fragment key={i}>
+          <span className="inline-block overflow-hidden align-bottom pb-[0.08em] -mb-[0.08em]">
+            <span data-word className={`inline-block origin-bottom-left will-change-transform ${wordClassName ?? ''}`}>
+              {w}
+            </span>
           </span>
-        </span>
+          {i < all.length - 1 && ' '}
+        </Fragment>
       ))}
     </Comp>
   )

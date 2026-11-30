@@ -38,13 +38,14 @@ const HOVER_FACTOR = 1.5
 
 /* ------------------------------------------------------------------ */
 
-function Tile({ project, muted }: { project: Project; muted: boolean }) {
+function Tile({ project, muted, duplicate = false }: { project: Project; muted: boolean; duplicate?: boolean }) {
   const mainCategory = project.categories.split('•')[0]?.trim()
   return (
     <TransitionLink
       href={`/work/${project.slug}`}
       data-tile={project.slug}
       aria-label={project.title}
+      tabIndex={duplicate ? -1 : undefined}
       className={`group relative block h-full shrink-0 rounded-[4px] overflow-hidden border border-white/10 hover:border-t-accent/60 bg-t-card transition-[opacity,filter,border-color] duration-500 ${
         muted ? 'opacity-20 saturate-0 pointer-events-none' : 'opacity-100'
       }`}
@@ -319,7 +320,7 @@ export default function WorkPage() {
               {[0, 1].map((copy) => (
                 <div key={copy} className="flex h-full gap-1.5 md:gap-2 shrink-0" aria-hidden={copy === 1}>
                   {row.map((p) => (
-                    <Tile key={`${copy}-${p.id}`} project={p} muted={!matches.has(p.id)} />
+                    <Tile key={`${copy}-${p.id}`} project={p} muted={!matches.has(p.id)} duplicate={copy === 1} />
                   ))}
                 </div>
               ))}

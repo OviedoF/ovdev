@@ -155,7 +155,7 @@ export default function ContactForm() {
         <h1 className="text-[clamp(2.8rem,8vw,7rem)] font-black leading-[0.92] tracking-[-0.04em] text-t-text max-w-[12ch]">
           <span className="block mb-5 font-mono font-normal tracking-[0.14em] leading-snug text-[11px] md:text-xs uppercase text-t-text-tertiary max-w-none">
             {t('contact.hero.eyebrow')}
-          </span>
+          </span>{' '}
           <RevealWords text={t('contact.hero.line1') + ' ' + t('contact.hero.line2')} onScroll={false} delay={0.1} />
         </h1>
         <RevealBlock delay={0.4}>

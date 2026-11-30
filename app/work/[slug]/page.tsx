@@ -11,7 +11,7 @@ import { projects } from '@/lib/projects'
 import { useTranslation } from '@/lib/i18n'
 import { useTranslatedProject } from '@/lib/translations'
 
-function ImageSlider({ images, title }: { images: string[]; title: string }) {
+function ImageSlider({ images, title, subtitle }: { images: string[]; title: string; subtitle: string }) {
   const [current, setCurrent] = useState(0)
   const [direction, setDirection] = useState(0)
 
@@ -53,7 +53,7 @@ function ImageSlider({ images, title }: { images: string[]; title: string }) {
           <motion.img
             key={current}
             src={images[current]}
-            alt={`${title} - ${current + 1}`}
+            alt={`${title}: ${subtitle}. Captura ${current + 1} de ${images.length}`}
             custom={direction}
             variants={variants}
             initial="enter"
@@ -94,13 +94,15 @@ function ImageSlider({ images, title }: { images: string[]; title: string }) {
           <button
             key={i}
             onClick={() => go(i)}
+            aria-label={`Ver captura ${i + 1} de ${images.length}`}
+            aria-current={i === current ? 'true' : undefined}
             className={`relative shrink-0 w-20 h-14 md:w-24 md:h-16 rounded-lg overflow-hidden border-2 transition-all duration-300 ${
               i === current
                 ? 'border-t-accent shadow-[0_0_12px_var(--t-glow)]'
                 : 'border-transparent opacity-50 hover:opacity-80'
             }`}
           >
-            <img src={img} alt={`${title} - ${i + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+            <img src={img} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
           </button>
         ))}
       </div>
@@ -226,7 +228,7 @@ export default function ProjectDetailPage() {
           {project.image && <DeviceMockup image={project.image} title={project.title} />}
           {extraImages.length > 0 && (
             <div className="mt-12 md:mt-16">
-              <ImageSlider images={extraImages} title={project.title} />
+              <ImageSlider images={extraImages} title={project.title} subtitle={project.subtitle} />
             </div>
           )}
         </motion.div>
