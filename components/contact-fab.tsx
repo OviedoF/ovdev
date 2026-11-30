@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { ArrowUpRight } from 'lucide-react'
 import TransitionLink from '@/components/transition-link'
 import { useTranslation } from '@/lib/i18n'
-import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
+import { gsap, useGSAP } from '@/lib/gsap'
 
 /** El botón en sí. Se usa dos veces: flotando (fixed) y "posado" en la última sección del home. */
 export function ContactButton({ className = '' }: { className?: string }) {
@@ -87,10 +87,27 @@ export default function ContactFab() {
         flight = gsap.to(st, { p: 0, duration: 0.75, ease: 'power3.inOut', onUpdate: apply })
       }
 
-      const trigger = ScrollTrigger.create({ trigger: slot, start: 'top 78%', onEnter: dock, onLeaveBack: undock })
+      // IntersectionObserver y no ScrollTrigger: ScrollTrigger calcula la posición del slot al montar y,
+      // si la página cambia de alto después (fuentes, imágenes, secciones que se rearman), el disparo queda
+      // desfasado y en mobile el botón nunca aterrizaba. El observer mira la posición real en cada momento.
+      // Margen: todo lo que está arriba cuenta como "adentro"; abajo, la línea queda al 78% de la pantalla.
+      let docked = false
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting && !docked) {
+            docked = true
+            dock()
+          } else if (!entry.isIntersecting && docked) {
+            docked = false
+            undock()
+          }
+        },
+        { rootMargin: '100000px 0px -22% 0px' },
+      )
+      io.observe(slot)
 
       return () => {
-        trigger.kill()
+        io.disconnect()
         flight?.kill()
       }
     },
@@ -101,7 +118,7 @@ export default function ContactFab() {
 
   return (
     // Mobile: centrado abajo (arriba está la barra y abajo a la derecha la card del tema). Desktop: arriba a la derecha.
-    <div className="fixed z-[45] pointer-events-none inset-x-0 bottom-5 flex justify-center md:inset-x-auto md:bottom-auto md:top-[calc(var(--nav-h)+16px)] md:right-8 md:block">
+    <div className="fixed z-[45] pointer-events-none inset-x-0 bottom-[calc(1.25rem+env(safe-area-inset-bottom))] flex justify-center md:inset-x-auto md:bottom-auto md:top-[calc(var(--nav-h)+16px)] md:right-8 md:block">
       <div ref={ref} data-fab className="pointer-events-auto opacity-0 invisible will-change-transform">
         <div>
           <ContactButton />

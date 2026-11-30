@@ -149,7 +149,7 @@ export function Navigation() {
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? t('nav.close') : t('nav.open')}
             aria-expanded={mobileOpen}
-            className="relative grid place-items-center w-10 h-10 text-t-text"
+            className="relative grid place-items-center w-11 h-11 -mr-1.5 text-t-text"
           >
             <AnimatePresence mode="wait" initial={false}>
               {mobileOpen ? (
@@ -186,7 +186,7 @@ export function Navigation() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-t-bg/95 backdrop-blur-xl flex flex-col items-center justify-center md:hidden"
+            className="fixed inset-0 z-[46] bg-t-bg/95 backdrop-blur-xl flex flex-col items-center justify-center md:hidden"
           >
             <nav className="flex flex-col items-stretch gap-3 w-[78%] max-w-[360px]">
               {items.map((item, i) => {

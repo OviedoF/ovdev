@@ -174,7 +174,8 @@ export default function ThemeSelector({ variant = 'dot' }: { variant?: 'dot' | '
       ) : (
         <button
           onClick={() => openSelector()}
-          className="flex items-center gap-1.5 text-t-text text-sm font-medium tracking-wide hover:opacity-80 transition-opacity"
+          // p-2/-m-2: área táctil de 44px sin mover el layout
+          className="flex items-center gap-1.5 p-2 -m-2 text-t-text text-sm font-medium tracking-wide hover:opacity-80 transition-opacity"
           aria-label={tr('theme.change')}
         >
           <span

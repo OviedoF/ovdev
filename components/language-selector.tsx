@@ -114,7 +114,8 @@ export default function LanguageSelector({ variant = 'default' }: { variant?: 'r
         onClick={() => setOpen((v) => !v)}
         aria-label={t('lang.change')}
         aria-expanded={open}
-        className="flex items-center gap-1.5 text-t-text text-sm font-medium tracking-wide hover:opacity-80 transition-opacity"
+        // px-2/py-3 con margen negativo: área táctil de 44px de alto sin mover el layout
+        className="flex items-center gap-1.5 px-2 py-3 -mx-2 -my-3 text-t-text text-sm font-medium tracking-wide hover:opacity-80 transition-opacity"
       >
         <Languages className="w-5 h-5" strokeWidth={1.6} />
         <span className="text-xs font-semibold tracking-wider">{current.code.toUpperCase()}</span>
