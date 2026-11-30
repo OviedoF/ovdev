@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import HomeProjects from './projects'
 
@@ -22,13 +22,32 @@ function supportsWebGL() {
  */
 export default function HomeProjectsShowcase() {
   const [mode, setMode] = useState<'pending' | '3d' | 'fallback'>('pending')
+  const placeholder = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const desktop = window.matchMedia('(min-width: 768px)').matches
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    setMode(desktop && !reduce && supportsWebGL() ? '3d' : 'fallback')
+    if (!(desktop && !reduce && supportsWebGL())) {
+      setMode('fallback')
+      return
+    }
+    // three.js pesa y tarda en arrancar: se descarga recién cuando la sección está a una pantalla de distancia,
+    // no al cargar la home (antes sumaba ~0,9 s de JavaScript y bajaba el puntaje de rendimiento en desktop).
+    const el = placeholder.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setMode('3d')
+          io.disconnect()
+        }
+      },
+      { rootMargin: '100% 0px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
   }, [])
 
-  if (mode === 'pending') return <section className="h-[100svh]" aria-hidden />
+  if (mode === 'pending') return <section ref={placeholder} className="h-[100svh]" aria-hidden />
   return mode === '3d' ? <Projects3D /> : <HomeProjects />
 }

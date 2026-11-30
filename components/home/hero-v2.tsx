@@ -45,7 +45,8 @@ export default function HomeHeroV2() {
       const tl = gsap.timeline({ defaults: { ease: EASE_OUT }, delay: 0.25 })
       tl.fromTo('[data-line] > span', { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.12 }, 0.1)
         .fromTo('[data-item]', { x: -14, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, stagger: 0.07 }, 0.6)
-        .fromTo('[data-desc], [data-ctas]', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.1 }, 0.9)
+        // El párrafo no se oculta: es el elemento LCP y, si arranca en opacidad 0, Chrome lo cuenta recién cuando aparece (~2 s)
+        .fromTo('[data-ctas]', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, 0.9)
         .fromTo('[data-visual]', { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 1.2 }, 0.5)
         .fromTo('[data-stat]', { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.06 }, 1.1)
         .call(() => {
@@ -117,7 +118,7 @@ export default function HomeHeroV2() {
           </div>{' '}
           <div data-line className="overflow-hidden pb-[0.08em]">
             <span className="block">
-              <span className="text-t-text-tertiary/60">{t('home.v2.h1.b')} </span>
+              <span className="text-t-text-tertiary">{t('home.v2.h1.b')} </span>
               <span className="relative inline-block whitespace-nowrap">
                 <span ref={wordRef} className="text-t-accent" />
                 <span aria-hidden className="inline-block w-[0.08em] h-[0.8em] align-[-0.08em] ml-[0.05em] bg-t-accent animate-[hero-caret_1s_steps(1)_infinite]" />
