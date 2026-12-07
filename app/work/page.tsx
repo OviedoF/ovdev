@@ -8,6 +8,7 @@ import PatternBg from '@/components/home/pattern-bg'
 import { RevealWords, RevealBlock } from '@/components/home/reveal'
 import { projects, type Project } from '@/lib/projects'
 import { useTranslation } from '@/lib/i18n'
+import { TEMPLATES_URL } from '@/lib/site'
 import { useTranslatedProjects } from '@/lib/translations'
 import { gsap, useGSAP, EASE_OUT } from '@/lib/gsap'
 
@@ -299,6 +300,15 @@ export default function WorkPage() {
                   </button>
                 )
               })}
+              <a
+                href={TEMPLATES_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium border border-t-accent/50 text-t-accent hover:bg-t-accent hover:text-t-btn-text transition-colors duration-300"
+              >
+                {t('work.templates')}
+                <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2} />
+              </a>
             </div>
           </RevealBlock>
         </div>

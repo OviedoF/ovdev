@@ -6,7 +6,7 @@ import TransitionLink from '@/components/transition-link'
 import { Wordmark } from '@/components/brand/logo'
 import { useTranslation } from '@/lib/i18n'
 import { gsap, useGSAP, EASE_OUT } from '@/lib/gsap'
-import { EMAIL, waLink } from '@/lib/site'
+import { EMAIL, TEMPLATES_URL, waLink } from '@/lib/site'
 
 const WORKANA_URL = 'https://www.workana.com/freelancer/d5784bf7cfedad314d2ca39fe1f24fa7'
 
@@ -48,6 +48,7 @@ export function Footer() {
   const contact = [
     { label: 'Email', href: `mailto:${EMAIL}`, external: false },
     { label: 'WhatsApp', href: waLink(t('contact.wa.prefill')), external: true },
+    { label: t('footer.templates'), href: TEMPLATES_URL, external: true },
     { label: 'Workana', href: WORKANA_URL, external: true },
   ]
 
