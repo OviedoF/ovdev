@@ -618,11 +618,12 @@ export default function AsciiVisual({
 
   useEffect(() => {
     const canvas = canvasRef.current!
-    const ctx = canvas.getContext('2d')!
+    const ctx = canvas.getContext('2d')
     const off = document.createElement('canvas')
     const offB = document.createElement('canvas')
-    const octx = off.getContext('2d', { willReadFrequently: true })!
-    const octxB = offB.getContext('2d', { willReadFrequently: true })!
+    const octx = off.getContext('2d', { willReadFrequently: true })
+    const octxB = offB.getContext('2d', { willReadFrequently: true })
+    if (!ctx || !octx || !octxB) return
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let cols = 0, rows = 0, cellW = 0, cellH = 0, fontSize = 11, dpr = 1
@@ -682,7 +683,7 @@ export default function AsciiVisual({
 
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame)
-      if (!visible || !cols) return
+      if (!visible || !cols || !rows) return
       if (now - last < 1000 / FPS) return
       last = now
       const t = reduced ? 2.5 : (now - t0) / 1000
